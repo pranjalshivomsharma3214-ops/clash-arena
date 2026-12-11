@@ -1,8 +1,6 @@
-name: Build CLASH ARENA Android APKs
+name: Archived — Android builds disabled (website-only)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
