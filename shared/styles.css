@@ -229,3 +229,30 @@ input,select,.admin-form select{background:#071421;border-color:#29445e;color:#f
 @media(max-width:760px){.game-banner-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-block{padding:13px}.game-banner-preview{height:78px}.settings-save-row{bottom:76px}.settings-panel .admin-form{gap:8px}}
 @media(max-width:390px){.game-banner-admin-grid{grid-template-columns:1fr}.game-banner-upload{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.settings-block,.game-banner-upload,.admin-panel,.stat-card{animation:none}}
+
+/* Player inner pages follow the home dashboard palette; wallet intentionally excluded */
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile){background:#f2f3f6;color:#1d2438;margin:-30px -40px -24px!important;padding:30px 40px 34px;min-height:100vh}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .page-intro h1,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .content-heading h2,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) h2,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) h3{color:#1d2438}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .page-intro p,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .muted{color:#747d91}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .tournament-card,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .empty-card,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .admin-panel,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .list-row,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .support-card,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .empty-state{background:#fff;color:#20263a;border:1px solid #e4e7ef;border-radius:14px;box-shadow:0 5px 18px #202b4510}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .chip{background:#fff;color:#596176;border-color:#e0e4ed;border-radius:999px}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .chip.active{background:#172344;color:#fff;border-color:#172344}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .sub-tabs{border-color:#e0e4ed}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .sub-tabs button{color:#7b8294}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .sub-tabs button.active{color:#172344;border-color:#6b35dd}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .admin-table th,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .admin-table td{color:#30384c;border-color:#e8eaf0}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .admin-table th{color:#858da0}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) input,
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) select{background:#fff;color:#20263a;border:1px solid #dfe3ec;border-radius:10px}
+.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile) .text-link{color:#5d2bc5}
+@media(max-width:760px){.player-page:not(.clash-home):not(.wallet-page):not(.clash-profile){margin:-25px -16px -35px!important;padding:24px 16px 30px;min-height:calc(100vh - 64px)}}
