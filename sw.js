@@ -1,4 +1,4 @@
-const CACHE = "clash-arena-shell-v1";
+const CACHE = "clash-arena-shell-v2";
 const SHELL = ["/", "/index.html", "/styles.css", "/js/app.js", "/js/auth-ui.js", "/js/firebase.js", "/firebase-config.js", "/manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
