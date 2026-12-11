@@ -34,13 +34,6 @@ jobs:
         working-directory: android
         run: gradle --no-daemon assemblePlayerDebug assembleAdminDebug
 
-      - name: Preserve Admin APK as a restricted workflow artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: clash-arena-admin-private
-          path: android/app/build/outputs/apk/admin/debug/app-admin-debug.apk
-          retention-days: 30
-
       - name: Upload Admin APK to private Firebase Storage (requires repository secret)
         continue-on-error: true
         env:
