@@ -131,3 +131,24 @@ input,select,.admin-form select{background:#071421;border-color:#29445e;color:#f
  .wallet-page{margin:0!important;min-height:calc(100vh - 64px);border-radius:0}.wallet-hero{padding:0 16px 28px}.wallet-pagebar{height:68px}
 }
 @media(max-width:360px){.clash-games-grid{gap:6px}.clash-game-tile .game-art{height:88px}.clash-game-tile b{font-size:9px}.clash-wallet-pill{padding:7px 8px}}
+
+
+/* Full-screen reference login on phones */
+@media(max-width:760px){
+ .modal{inset:0;padding:0;background:#f5f5f7;backdrop-filter:none;place-items:stretch;overflow:auto}
+ .modal-card{width:100%;min-height:100dvh;border:0;border-radius:0;background:#f5f5f7;color:#26283a;padding:112px 26px 38px;box-shadow:none;border-top:0}
+ .modal-card:before{display:none}
+ .modal-card .eyebrow{color:#6b12df;font-size:12px;letter-spacing:0;margin-bottom:12px}
+ .modal-card h2{font:800 36px/1.05 var(--font);color:#5f0bd6;margin:0 0 10px}
+ .modal-close{left:22px;right:auto;top:24px;width:46px;height:46px;border-radius:50%;border:1px solid #e4e4ea;background:#fff;color:#5e0dd6;font-size:30px;box-shadow:0 3px 12px #24233a14}
+ .tabs{border-bottom:1px solid #e3e3e9;margin:20px 0}
+ .tab{color:#82838e;font-size:14px;padding:13px 18px}
+ .tab.active{color:#650be2;border-bottom:2px solid #650be2}
+ .modal-card label{color:#858592;font-size:12px;letter-spacing:0;margin:17px 0}
+ .modal-card input{border-radius:999px;background:#fff;color:#242536;border:1px solid #e8e8ee;padding:18px 20px;margin-top:8px;box-shadow:0 4px 12px #20203312;font-size:15px}
+ .modal-card input:focus{border-color:#7a25e9;box-shadow:0 0 0 3px #7a25e91c}
+ .modal-card .btn-red{border-radius:999px;background:linear-gradient(100deg,#8a2be2,#5c00ef);box-shadow:0 7px 20px #6a00df2b;min-height:58px;font-size:14px}
+ .modal-card .google-auth-btn{border-radius:999px;padding:16px;border-color:#e5e5ec;background:#fff;font-size:13px}
+ .modal-card .auth-divider{color:#9a9aa4;margin:18px 0}
+ .modal-card .form-note{color:#777985;font-size:12px}
+}
