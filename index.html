@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b19">
+  <meta name="description" content="CLASH ARENA — Free Fire esports tournaments.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+  <title>CLASH ARENA | Player</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="CLASH ARENA home">
+      <span class="brand-mark">♛</span><span>CLASH <b>ARENA</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#home">Home</a><a href="#tournaments">Tournaments</a>
+      <a href="#leaderboard">Leaderboard</a><a href="#wallet">Wallet</a><a href="#profile">Profile</a>
+    </nav>
+    <button class="outline-btn signin" id="openAuth" type="button">Sign in</button>
+  </header>
+
+  <dialog class="auth-dialog" id="authDialog"><form method="dialog" class="dialog-close"><button class="close-btn">×</button></form><div class="auth-content">
+<span class="eyebrow">WELCOME TO THE ARENA</span><h2 id="authTitle">Player sign in</h2><p class="muted">Sign in to continue to CLASH ARENA.</p>
+<button class="google-btn" id="googleSignIn" type="button">Continue with Google</button><div class="auth-divider">OR WITH EMAIL</div>
+<label class="auth-label" id="nameLabel" for="authName" hidden>Player name</label><input class="auth-input" id="authName" placeholder="Player name" hidden>
+<label class="auth-label" for="authEmail">Email address</label><input class="auth-input" id="authEmail" type="email" placeholder="you@example.com">
+<label class="auth-label" for="authPassword">Password</label><input class="auth-input" id="authPassword" type="password" minlength="6" placeholder="At least 6 characters">
+<button class="primary-btn auth-submit" id="emailSubmit" type="button">Sign in</button><div class="auth-links"><button id="toggleRegister" type="button">Create account</button><button id="forgotPassword" type="button">Forgot password?</button></div><p id="authStatus" class="auth-status" role="status"></p></div></dialog>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">INDIA'S BATTLEFIELD</span>
+        <h1>PROVE YOUR<br><span>DOMINANCE.</span></h1>
+        <p>Compete in Free Fire tournaments. Build your squad. Claim your place at the top.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#tournaments">Explore tournaments</a><a class="text-link" href="#leaderboard">View leaderboard →</a></div>
+      </div>
+      <div class="hero-emblem" aria-hidden="true"><div class="orbit"></div><div class="crown">♛</div><div class="emblem-caption">CLASH ARENA</div></div>
+    </section>
+
+    <section class="section" id="tournaments">
+      <div class="section-heading"><div><span class="eyebrow">ENTER THE ARENA</span><h2>Featured tournaments</h2></div><span class="muted">Preview data</span></div>
+      <div class="tournament-grid">
+        <article class="tournament-card"><div class="card-art art-one"><span>BR • SQUAD</span><strong>01</strong></div><div class="card-body"><div class="card-meta"><span class="status">REGISTRATION OPEN</span><span>BERMUDA</span></div><h3>Royal Rumble</h3><p>Entry ₹30 <i>·</i> Prize pool ₹1,000</p><div class="slot-track"><span style="width:62%"></span></div><small>12 / 20 slots filled</small></div></article>
+        <article class="tournament-card"><div class="card-art art-two"><span>CLASH SQUAD • 2V2</span><strong>02</strong></div><div class="card-body"><div class="card-meta"><span class="status soon">UPCOMING</span><span>KALAHARI</span></div><h3>Duo Showdown</h3><p>Entry ₹20 <i>·</i> Prize pool ₹500</p><div class="slot-track"><span style="width:35%"></span></div><small>7 / 20 slots filled</small></div></article>
+        <article class="tournament-card"><div class="card-art art-three"><span>BR • SOLO</span><strong>03</strong></div><div class="card-body"><div class="card-meta"><span class="status soon">UPCOMING</span><span>ALPINE</span></div><h3>Solo Kings</h3><p>Entry ₹10 <i>·</i> Prize pool ₹250</p><div class="slot-track"><span style="width:80%"></span></div><small>16 / 20 slots filled</small></div></article>
+      </div>
+      <p class="notice">These are visual sample cards only. Live tournament data and registration will be connected in the next development phases.</p>
+    </section>
+
+    <section class="stats-strip" id="leaderboard">
+      <div><strong>01</strong><span>Compete fairly</span></div><div><strong>02</strong><span>Verified results</span></div><div><strong>03</strong><span>Climb the leaderboard</span></div>
+    </section>
+
+    <section class="section split" id="wallet">
+      <div><span class="eyebrow">YOUR COMPETITIVE JOURNEY</span><h2>One arena.<br>Every victory counts.</h2><p class="muted">Your profile, match history, tournament entries and verified rewards will live in one secure account.</p></div>
+      <div class="feature-panel"><div class="feature-icon">♜</div><h3>Fair play. Clear records.</h3><p>Wallet balances and payouts will be handled through server-verified transactions and an auditable ledger.</p><span class="pill">SECURITY FIRST</span></div>
+    </section>
+  </main>
+
+  <footer id="profile"><span class="brand"><span class="brand-mark">♛</span> CLASH <b>ARENA</b></span><span>© 2026 CLASH ARENA · Unofficial community tournament platform</span></footer>
+  <script src="/js/app.js" defer></script><script type="module" src="/js/auth-ui.js"></script>
+</body>
+</html>
