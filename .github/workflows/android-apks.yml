@@ -45,11 +45,12 @@ jobs:
           npm install --no-save firebase-admin
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/clash-arena-service-account.json
           node - <<'NODE'
-          const admin = require("firebase-admin");
           const fs = require("fs");
+          const { initializeApp, cert } = require("firebase-admin/app");
+          const { getStorage } = require("firebase-admin/storage");
           const key = JSON.parse(fs.readFileSync("/tmp/clash-arena-service-account.json", "utf8"));
-          admin.initializeApp({ credential: admin.credential.cert(key), storageBucket: "clash-arena-a2a7f.firebasestorage.app" });
-          admin.storage().bucket().file("admin-private/clash-arena-admin.apk").save(fs.readFileSync("android/app/build/outputs/apk/admin/debug/app-admin-debug.apk"), { resumable: false, metadata: { contentType: "application/vnd.android.package-archive", cacheControl: "private, no-store" } }).then(() => { console.log("Private Admin APK uploaded."); process.exit(0); }).catch(e => { console.error(e); process.exit(1); });
+          initializeApp({ credential: cert(key), storageBucket: "clash-arena-a2a7f.firebasestorage.app" });
+          getStorage().bucket().file("admin-private/clash-arena-admin.apk").save(fs.readFileSync("android/app/build/outputs/apk/admin/debug/app-admin-debug.apk"), { resumable: false, metadata: { contentType: "application/vnd.android.package-archive", cacheControl: "private, no-store" } }).then(() => { console.log("Private Admin APK uploaded."); process.exit(0); }).catch(e => { console.error(e); process.exit(1); });
           NODE
           rm -f /tmp/clash-arena-service-account.json
 
