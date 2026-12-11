@@ -1,0 +1,52 @@
+name: Build CLASH ARENA Android APKs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Player and Admin APKs
+        working-directory: android
+        run: gradle --no-daemon assemblePlayerDebug assembleAdminDebug
+
+      - name: Prepare APK downloads
+        run: |
+          mkdir -p release-apks
+          cp android/app/build/outputs/apk/player/debug/app-player-debug.apk release-apks/clash-arena-player.apk
+          cp android/app/build/outputs/apk/admin/debug/app-admin-debug.apk release-apks/clash-arena-admin.apk
+          ls -lh release-apks
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}
+          name: CLASH ARENA Android Apps ${{ github.run_number }}
+          make_latest: true
+          files: |
+            release-apks/clash-arena-player.apk
+            release-apks/clash-arena-admin.apk
+          body: |
+            CLASH ARENA Player and Admin Android APKs.
+            Install the Player app for tournaments and the Admin app for owner management.
+            These are debug-signed distribution builds. Keep the same signing key for future seamless app updates.
