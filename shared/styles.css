@@ -173,3 +173,27 @@ input,select,.admin-form select{background:#071421;border-color:#29445e;color:#f
 
 /* CLASH ARENA finishing pass: rounded surfaces, original marks, responsive tournament artwork */
 .brand-mark{transform:none;border:0;background:transparent;box-shadow:none;border-radius:14px;overflow:hidden}.brand-mark .ca-logo-img{width:100%;height:100%;object-fit:contain}.ca-logo-img{display:block;width:100%;height:100%;object-fit:contain}.btn,.chip,.tag,.wallet-package,.admin-panel,.panel,.wallet-panel,.tournament-card,.empty-card,.wallet-history-row,.admin-wallet-request,.input, input,select,textarea{border-radius:14px}.tournament-card,.empty-card,.panel,.wallet-panel,.admin-panel{overflow:hidden;border-radius:22px}.tournament-banner{display:block;width:calc(100% + 44px);max-width:none;height:150px;object-fit:cover;margin:-22px -22px 18px;border-radius:20px 20px 0 0}.tournament-banner-placeholder{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:22px;background:radial-gradient(ellipse at 75% 15%,#18bfff55,transparent 55%),linear-gradient(120deg,#102d46,#101015);color:#fff;letter-spacing:2px}.tournament-banner-placeholder b{font:900 30px var(--display);color:#65dfff}.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}.btn:active,.wallet-package:active{transform:scale(.98)}.clash-announcement,.clash-support-banner,.wallet-pagebar,.wallet-total-card{border-radius:22px}@media(max-width:700px){.tournament-banner{height:125px}}
+
+
+/* CLASH ARENA clean admin finishing pass */
+.admin-content{padding:clamp(18px,3vw,38px);max-width:1480px}
+.admin-title{gap:16px;flex-wrap:wrap}
+.admin-title h1{font-size:clamp(29px,4vw,42px);letter-spacing:.2px}
+.admin-panel{background:linear-gradient(145deg,#111d2c,#0c1522);border:1px solid #25384d;box-shadow:0 14px 36px #0002;padding:clamp(16px,2.4vw,24px)}
+.admin-panel h3{font-size:clamp(17px,2vw,21px);letter-spacing:.3px}
+.admin-form{gap:14px 18px}
+.admin-form label{display:block;color:#c5d0dc;font-size:12px;font-weight:600}
+.admin-form input:not([type=file]):not([type=checkbox]),.admin-form select,.admin-form textarea{width:100%;margin-top:8px;padding:12px 14px;background:#081321;color:#f4f7fb;border:1px solid #2b4056;border-radius:12px;outline:none;transition:border-color .18s,box-shadow .18s}
+.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{border-color:#e34b59;box-shadow:0 0 0 3px #e34b591c}
+.admin-table-wrap{width:100%;overflow-x:auto;border:1px solid #26394d;border-radius:14px}
+.admin-table{min-width:680px}
+.admin-table th{background:#0a1726;color:#9db0c5;padding:14px}
+.admin-table td{color:#dbe5ef;padding:14px 10px}
+.maintenance-control{background:linear-gradient(120deg,#17263a,#111c2b);border:1px solid #40536a}
+.maintenance-toggle{display:flex!important;align-items:center;gap:10px;padding:13px 15px;margin:8px 0 14px;background:#091523;border:1px solid #31465e;border-radius:12px;color:#fff!important}
+.maintenance-toggle input{width:18px;height:18px;accent-color:#e34b59}
+.admin-login-card{border-color:#2a4058;box-shadow:0 24px 90px #0009}
+.admin-login-card input{background:#081321;border:1px solid #2b4056;border-radius:12px;padding:13px;color:#fff}
+.admin-login-card input:focus{outline:2px solid #e34b5944;border-color:#e34b59}
+.admin-table td .btn{white-space:nowrap}
+@media(max-width:760px){.admin-shell{grid-template-columns:1fr}.admin-content{padding:18px 14px 100px}.admin-title{margin-bottom:18px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat-card{padding:15px}.stat-card strong{font-size:27px}.admin-form{grid-template-columns:1fr;gap:12px}.admin-form .wide{grid-column:1}.admin-panel{margin-top:14px}.admin-header{padding:0 14px}}
