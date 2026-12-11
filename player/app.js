@@ -51,7 +51,11 @@ onAuthStateChanged(auth,async user=>{
   let chip=$("#playerGreeting");
   if(!chip){chip=document.createElement("span");chip.id="playerGreeting";chip.className="player-greeting";$("#logoutBtn").before(chip)}
   chip.textContent="WELCOME, "+(user.displayName||user.email?.split("@")[0]||"PLAYER").toUpperCase();
-  try{const p=await getDoc(doc(db,"players",user.uid));if(p.exists())$("#balance").textContent=Number(p.data().walletBalance||0).toFixed(2)}catch(err){console.warn("Player profile read blocked:",err)}
+  try{
+   const profileRef=doc(db,"players",user.uid),p=await getDoc(profileRef);
+   if(p.exists())$("#balance").textContent=Number(p.data().walletBalance||0).toFixed(2);
+   else await setDoc(profileRef,{uid:user.uid,email:user.email||"",fullName:user.displayName||"",username:user.displayName||"",createdAt:serverTimestamp(),status:"active",walletBalance:0});
+  }catch(err){console.warn("Player profile sync:",err);$("#authMessage").textContent="Profile access needs Firestore rules setup."}
  }else{$("#playerGreeting")?.remove()}
 });
 $("#logoutBtn").onclick=()=>signOut(auth);
