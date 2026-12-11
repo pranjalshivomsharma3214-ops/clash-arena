@@ -4,7 +4,7 @@ import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,getDocs,query,orderBy
 
 import{firebaseConfig}from"../shared/firebase-config.js";
 
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);let currentUser=null,profile={},tournaments=[],registrations=[],lang="en",playerUnsub=null,tournamentMode="All";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);let currentUser=null,profile={},tournaments=[],registrations=[],lang="en",playerUnsub=null,tournamentMode="All",selectedEsportsCategory="";
 const titles={home:"Dashboard",tournaments:"Tournaments",matches:"My Matches",wallet:"Wallet",leaderboard:"Leaderboard",notifications:"Notifications",profile:"My Profile",support:"Support"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
