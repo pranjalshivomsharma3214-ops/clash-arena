@@ -36,6 +36,7 @@ service cloud.firestore {
   match /leaderboard/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /notifications/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);}
   match /settings/{id}{allow read: if true;allow create,update,delete: if owner();}
+  match /paymentReferences/{id}{allow read,create,update,delete: if owner();}
   match /{document=**}{allow read,write: if false;}
  }
 }
