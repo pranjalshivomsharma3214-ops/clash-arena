@@ -1,34 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isOwner() {
-      return signedIn() && request.auth.token.email == 'pranjalshivomsharma3214@gmail.com';
-    }
-
-    match /players/{playerId} {
-      allow create: if signedIn() && request.auth.uid == playerId;
-      allow read: if signedIn() && (request.auth.uid == playerId || isOwner());
-      allow update: if signedIn() && request.auth.uid == playerId
-        && request.resource.data.uid == resource.data.uid
-        && request.resource.data.walletBalance == resource.data.walletBalance
-        && request.resource.data.status == resource.data.status;
-      allow delete: if isOwner();
-    }
-
-    match /tournaments/{tournamentId} {
-      allow read: if true;
-      allow create, update, delete: if isOwner();
-    }
-
-    match /registrations/{registrationId} {
-      allow create: if signedIn() && request.resource.data.playerUid == request.auth.uid;
-      allow read: if signedIn() && (resource.data.playerUid == request.auth.uid || isOwner());
-      allow update, delete: if isOwner();
-    }
-
-    match /{document=**} {
-      allow read, write: if false;
-    }
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth!=null;}
+  function owner(){return signedIn()&&request.auth.token.email=='pranjalshivomsharma3214@gmail.com';}
+  function self(uid){return signedIn()&&request.auth.uid==uid;}
+  match /players/{uid}{
+   allow create:if self(uid);
+   allow read:if self(uid)||owner();
+   allow update:if owner()||(self(uid)&&request.resource.data.uid==resource.data.uid&&request.resource.data.walletBalance==resource.data.walletBalance&&request.resource.data.status==resource.data.status);
+   allow delete:if owner();
   }
+  match /tournaments/{id}{allow read:if true;allow create,update,delete:if owner();}
+  match /registrations/{id}{allow create:if signedIn()&&request.resource.data.uid==request.auth.uid;allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);allow update,delete:if owner();}
+  match /joinRequests/{id}{allow create:if signedIn()&&request.resource.data.playerUid==request.auth.uid&&request.resource.data.status=='pending';allow read:if owner()||(signedIn()&&resource.data.playerUid==request.auth.uid);allow update,delete:if owner();}
+  match /walletRequests/{id}{allow create:if signedIn()&&request.resource.data.uid==request.auth.uid&&request.resource.data.status=='pending';allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);allow update,delete:if owner();}
+  match /walletTransactions/{id}{allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);allow create,update,delete:if owner();}
+  match /matchRooms/{id}{
+   allow create,update,delete:if owner();
+   allow read:if owner()||(signedIn()&&exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id))&&resource.data.releaseAt<=request.time);
+  }
+  match /results/{id}{allow read:if true;allow create,update,delete:if owner();}
+  match /leaderboard/{id}{allow read:if true;allow create,update,delete:if owner();}
+  match /notifications/{id}{allow create,update,delete:if owner();allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);}
+  match /settings/{id}{allow read:if true;allow create,update,delete:if owner();}
+  match /{document=**}{allow read,write:if false;}
+ }
 }
