@@ -49,10 +49,10 @@
   <div class="wallet-winning-note">Available winning balance: <strong id="withdrawAvailable">0</strong> coins</div>
   <form id="withdrawForm" class="wallet-proof-form">
    <label>Select withdrawal amount<select name="amount" id="withdrawAmount" required><option value="">Choose amount</option></select></label>
-   <label>UPI ID<input name="upiId" required maxlength="100" placeholder="yourname@upi"></label>
+   <div class="wallet-selected">Estimated payout <strong id="withdrawPayout">₹0</strong></div><label>UPI ID<input name="upiId" required maxlength="100" placeholder="yourname@upi"></label>
    <label>Account holder name<input name="holder" required maxlength="100" placeholder="Name on UPI account"></label>
    <button class="btn btn-red full" type="submit">REQUEST WITHDRAWAL</button>
-   <p class="tiny-note">Your winning coins are reserved while the request is pending. Rejected requests are refunded.</p>
+   <p class="tiny-note">Admin verifies your request and deducts winning coins only when approving it.</p>
   </form>
  </div>
  <div class="wallet-panel-view" id="walletHistoryView">
