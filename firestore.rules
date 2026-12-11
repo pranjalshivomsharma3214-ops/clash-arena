@@ -1,33 +1,47 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  function signedIn(){return request.auth!=null;}
-  function owner(){return signedIn()&&request.auth.token.email=='pranjalshivomsharma3214@gmail.com';}
-  function self(uid){return signedIn()&&request.auth.uid==uid;}
+  function signedIn(){return request.auth != null;}
+  function owner(){return signedIn() && request.auth.token.email == 'pranjalshivomsharma3214@gmail.com';}
+  function self(uid){return signedIn() && request.auth.uid == uid;}
   match /players/{uid}{
-   allow create:if self(uid);
-   allow read:if self(uid)||owner();
-   allow update:if owner()||(self(uid)&&request.resource.data.uid==resource.data.uid&&request.resource.data.walletBalance==resource.data.walletBalance&&request.resource.data.status==resource.data.status);
-   allow delete:if owner();
+   allow create: if self(uid);
+   allow read: if self(uid) || owner();
+   allow update: if owner() || (self(uid) && request.resource.data.uid == resource.data.uid && request.resource.data.walletBalance == resource.data.walletBalance && request.resource.data.depositedBalance == resource.data.depositedBalance && request.resource.data.winningBalance == resource.data.winningBalance && request.resource.data.bonusBalance == resource.data.bonusBalance && request.resource.data.status == resource.data.status);
+   allow delete: if owner();
   }
   match /tournaments/{tid}{
-   allow read:if true;
-   allow create,delete:if owner();
-   allow update:if owner()||(signedIn()&&resource.data.status=='published'&&resource.data.entryFee==0&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joinedCount'])&&request.resource.data.joinedCount==resource.data.joinedCount+1&&resource.data.joinedCount<resource.data.capacity&&existsAfter(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+tid))&&getAfter(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+tid)).data.uid==request.auth.uid);
+   allow read: if true;
+   allow create,delete: if owner();
+   allow update: if owner() || (signedIn() && resource.data.status == 'published' && resource.data.entryFee == 0 && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joinedCount']) && request.resource.data.joinedCount == resource.data.joinedCount + 1 && resource.data.joinedCount < resource.data.capacity && existsAfter(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+tid)) && getAfter(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+tid)).data.uid == request.auth.uid);
   }
   match /registrations/{rid}{
-   allow create:if signedIn()&&rid==request.auth.uid+'_'+request.resource.data.tournamentId&&request.resource.data.uid==request.auth.uid&&get(/databases/$(database)/documents/tournaments/$(request.resource.data.tournamentId)).data.status=='published'&&get(/databases/$(database)/documents/tournaments/$(request.resource.data.tournamentId)).data.entryFee==0;
-   allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);
-   allow update,delete:if owner();
+   allow create: if signedIn() && rid == request.auth.uid+'_'+request.resource.data.tournamentId && request.resource.data.uid == request.auth.uid && get(/databases/$(database)/documents/tournaments/$(request.resource.data.tournamentId)).data.status == 'published' && get(/databases/$(database)/documents/tournaments/$(request.resource.data.tournamentId)).data.entryFee == 0;
+   allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
+   allow update,delete: if owner();
   }
-  match /joinRequests/{id}{allow create:if signedIn()&&request.resource.data.playerUid==request.auth.uid&&request.resource.data.status=='pending';allow read:if owner()||(signedIn()&&resource.data.playerUid==request.auth.uid);allow update,delete:if owner();}
-  match /walletRequests/{id}{allow create:if signedIn()&&request.resource.data.uid==request.auth.uid&&request.resource.data.status=='pending';allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);allow update,delete:if owner();}
-  match /walletTransactions/{id}{allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);allow create,update,delete:if owner();}
-  match /matchRooms/{id}{allow create,update,delete:if owner();allow read:if owner()||(signedIn()&&exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id))&&resource.data.releaseAt<=request.time);}
-  match /results/{id}{allow read:if true;allow create,update,delete:if owner();}
-  match /leaderboard/{id}{allow read:if true;allow create,update,delete:if owner();}
-  match /notifications/{id}{allow create,update,delete:if owner();allow read:if owner()||(signedIn()&&resource.data.uid==request.auth.uid);}
-  match /settings/{id}{allow read:if true;allow create,update,delete:if owner();}
-  match /{document=**}{allow read,write:if false;}
+  match /joinRequests/{id}{
+   allow create: if signedIn() && request.resource.data.playerUid == request.auth.uid && request.resource.data.status == 'pending';
+   allow read: if owner() || (signedIn() && resource.data.playerUid == request.auth.uid);
+   allow update,delete: if owner();
+  }
+  match /walletRequests/{id}{
+   allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0 && ((request.resource.data.type == 'deposit' && request.resource.data.proofUrl is string && request.resource.data.utr is string) || (request.resource.data.type == 'withdrawal' && request.resource.data.upiId is string && request.resource.data.holder is string && request.resource.data.payoutAmount is number));
+   allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
+   allow update,delete: if owner();
+  }
+  match /walletTransactions/{id}{
+   allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
+   allow create,update,delete: if owner();
+  }
+  match /matchRooms/{id}{
+   allow create,update,delete: if owner();
+   allow read: if owner() || (signedIn() && exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id)) && resource.data.releaseAt <= request.time);
+  }
+  match /results/{id}{allow read: if true;allow create,update,delete: if owner();}
+  match /leaderboard/{id}{allow read: if true;allow create,update,delete: if owner();}
+  match /notifications/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);}
+  match /settings/{id}{allow read: if true;allow create,update,delete: if owner();}
+  match /{document=**}{allow read,write: if false;}
  }
 }
