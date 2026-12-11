@@ -26,27 +26,38 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Player and Admin APKs
+      - name: Build both apps (Admin APK is not published)
         working-directory: android
         run: gradle --no-daemon assemblePlayerDebug assembleAdminDebug
 
-      - name: Prepare APK downloads
+      - name: Remove any previously published Admin APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          for release_id in $(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].id'); do
+            asset_ids=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq '.[] | select(.name=="clash-arena-admin.apk") | .id')
+            for asset_id in $asset_ids; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id"
+              echo "Removed public Admin APK asset $asset_id"
+            done
+          done
+
+      - name: Prepare public Player APK
         run: |
           mkdir -p release-apks
           cp android/app/build/outputs/apk/player/debug/app-player-debug.apk release-apks/clash-arena-player.apk
-          cp android/app/build/outputs/apk/admin/debug/app-admin-debug.apk release-apks/clash-arena-admin.apk
           ls -lh release-apks
 
-      - name: Publish APK release
+      - name: Publish Player APK only
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-build-${{ github.run_number }}
-          name: CLASH ARENA Android Apps ${{ github.run_number }}
+          name: CLASH ARENA Player Android App ${{ github.run_number }}
           make_latest: true
           files: |
             release-apks/clash-arena-player.apk
-            release-apks/clash-arena-admin.apk
           body: |
-            CLASH ARENA Player and Admin Android APKs.
-            Install the Player app for tournaments and the Admin app for owner management.
-            These are debug-signed distribution builds. Keep the same signing key for future seamless app updates.
+            Public distribution: CLASH ARENA Player APK only.
+            The Admin APK is intentionally not published or distributed publicly.
+            This is a debug-signed build; production distribution requires a protected signing key.
