@@ -1,175 +1,124 @@
 package com.clasharena.app
 
-import android.annotation.SuppressLint
-import android.app.DownloadManager
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.os.Environment
-import android.view.View
-import android.webkit.CookieManager
-import android.webkit.DownloadListener
-import android.webkit.URLUtil
-import android.webkit.ValueCallback
-import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import android.widget.ProgressBar
-import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FieldValue
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
-class MainActivity : ComponentActivity() {
-    private lateinit var webView: WebView
-    private lateinit var progress: ProgressBar
-    private var fileCallback: ValueCallback<Array<Uri>>? = null
+private val navy=Color(0xFF07111F)
+private val panel=Color(0xFF102238)
+private val cyan=Color(0xFF16B8D4)
+private const val ownerEmail="pranjalshivomsharma3214@gmail.com"
 
-    private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val callback = fileCallback
-        fileCallback = null
-        if (callback != null) {
-            val data = result.data
-            val uris = if (result.resultCode == RESULT_OK && data != null) {
-                val clip = data.clipData
-                if (clip != null) Array(clip.itemCount) { i -> clip.getItemAt(i).uri }
-                else data.data?.let { arrayOf(it) }
-            } else null
-            callback.onReceiveValue(uris)
-        }
-    }
-
-    @SuppressLint("SetJavaScriptEnabled")
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(7, 17, 31)
-        window.navigationBarColor = android.graphics.Color.rgb(7, 17, 31)
-
-        val root = android.widget.FrameLayout(this).apply {
-            setBackgroundColor(android.graphics.Color.rgb(7, 17, 31))
-        }
-        webView = WebView(this)
-        progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 100
-            progress = 5
-            visibility = View.VISIBLE
-        }
-        root.addView(webView, android.widget.FrameLayout.LayoutParams(-1, -1))
-        root.addView(progress, android.widget.FrameLayout.LayoutParams(-1, dp(3)))
-        setContentView(root)
-
-        CookieManager.getInstance().setAcceptCookie(true)
-        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
-        webView.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            databaseEnabled = true
-            loadsImagesAutomatically = true
-            javaScriptCanOpenWindowsAutomatically = false
-            setSupportMultipleWindows(false)
-            builtInZoomControls = false
-            displayZoomControls = false
-            allowFileAccess = false
-            allowContentAccess = true
-            useWideViewPort = true
-            loadWithOverviewMode = true
-            mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
-        }
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val uri = request.url
-                val host = uri.host.orEmpty()
-                val internal = host == "pranjalshivomsharma3214-ops.github.io" ||
-                    host.endsWith(".firebaseapp.com") || host.endsWith(".web.app") ||
-                    host == "accounts.google.com"
-                if (uri.scheme == "https" && internal) return false
-                if (uri.scheme == "http" || uri.scheme == "https") {
-                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-                    return true
-                }
-                return uri.scheme != "tel" && uri.scheme != "mailto" && uri.scheme != "upi"
-            }
-            override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
-                progress.visibility = View.VISIBLE
-                progress.progress = 8
-            }
-            override fun onPageFinished(view: WebView?, url: String?) {
-                progress.progress = 100
-                progress.visibility = View.GONE
-            }
-        }
-        webView.webChromeClient = object : WebChromeClient() {
-            override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                progress.progress = newProgress
-                if (newProgress >= 100) progress.visibility = View.GONE
-            }
-            override fun onShowFileChooser(
-                webView: WebView?,
-                callback: ValueCallback<Array<Uri>>?,
-                params: FileChooserParams?
-            ): Boolean {
-                fileCallback?.onReceiveValue(null)
-                fileCallback = callback
-                val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                    putExtra(Intent.EXTRA_MIME_TYPES, params?.acceptTypes?.filter { it.isNotBlank() }?.toTypedArray())
-                    putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params?.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
-                }
-                return try {
-                    filePicker.launch(Intent.createChooser(intent, "Choose file"))
-                    true
-                } catch (_: Exception) {
-                    fileCallback?.onReceiveValue(null)
-                    fileCallback = null
-                    false
-                }
-            }
-        }
-        webView.setDownloadListener(DownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
-            try {
-                val request = DownloadManager.Request(Uri.parse(url))
-                request.setMimeType(mimeType)
-                request.addRequestHeader("User-Agent", userAgent)
-                CookieManager.getInstance().getCookie(url)?.let { request.addRequestHeader("Cookie", it) }
-                request.setTitle(URLUtil.guessFileName(url, contentDisposition, mimeType))
-                request.setDescription("Downloading CLASH ARENA file")
-                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                request.setDestinationInExternalPublicDir(
-                    Environment.DIRECTORY_DOWNLOADS,
-                    URLUtil.guessFileName(url, contentDisposition, mimeType)
-                )
-                (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(request)
-                Toast.makeText(this, "Download started", Toast.LENGTH_SHORT).show()
-            } catch (_: Exception) {
-                Toast.makeText(this, "Unable to download this file", Toast.LENGTH_LONG).show()
-            }
-        })
-
-        if (savedInstanceState == null) webView.loadUrl(BuildConfig.START_URL)
-        else webView.restoreState(savedInstanceState)
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        webView.saveState(outState)
-        super.onSaveInstanceState(outState)
-    }
-
-    override fun onBackPressed() {
-        if (::webView.isInitialized && webView.canGoBack()) webView.goBack()
-        else super.onBackPressed()
-    }
-
-    override fun onDestroy() {
-        fileCallback?.onReceiveValue(null)
-        fileCallback = null
-        if (::webView.isInitialized) {
-            webView.stopLoading()
-            webView.destroy()
-        }
-        super.onDestroy()
-    }
-
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+class MainActivity:ComponentActivity(){
+ override fun onCreate(savedInstanceState:Bundle?){
+  super.onCreate(savedInstanceState)
+  window.statusBarColor=android.graphics.Color.rgb(7,17,31)
+  window.navigationBarColor=android.graphics.Color.rgb(7,17,31)
+  val opts=FirebaseOptions.Builder().setApiKey("AIzaSyAQbtL69OHxGRnN-asTJAKeRvn4b8oQWOg")
+   .setApplicationId("1:113901174678:web:321eb5b7ce1df6a65427b7").setProjectId("clash-arena-a2a7f")
+   .setStorageBucket("clash-arena-a2a7f.firebasestorage.app").build()
+  if(FirebaseApp.getApps(this).isEmpty())FirebaseApp.initializeApp(this,opts)
+  setContent{ ArenaApp(FirebaseAuth.getInstance(),FirebaseFirestore.getInstance(),BuildConfig.APP_ROLE=="ADMIN") }
+ }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable private fun ArenaApp(auth:FirebaseAuth,db:FirebaseFirestore,admin:Boolean){
+ var user by remember{mutableStateOf(auth.currentUser)}
+ var signup by remember{mutableStateOf(false)}
+ var email by remember{mutableStateOf("")};var pass by remember{mutableStateOf("")}
+ var name by remember{mutableStateOf("")};var username by remember{mutableStateOf("")}
+ var mobile by remember{mutableStateOf("")};var ffuid by remember{mutableStateOf("")};var ign by remember{mutableStateOf("")}
+ var busy by remember{mutableStateOf(false)};var msg by remember{mutableStateOf("")}
+ var page by remember{mutableStateOf("home")};var wallet by remember{mutableStateOf(0.0)}
+ var events by remember{mutableStateOf<List<Map<String,Any>>>(emptyList())}
+ var counts by remember{mutableStateOf(mapOf<String,Int>())}
+ val scope= rememberCoroutineScope()
+ val allowed=user?.let{!admin||(it.email.equals(ownerEmail,true)&&it.isEmailVerified)}?:false
+ DisposableEffect(auth){val l=FirebaseAuth.AuthStateListener{user=it.currentUser};auth.addAuthStateListener(l);onDispose{auth.removeAuthStateListener(l)}}
+ suspend fun refresh(u:FirebaseUser){
+  if(admin){val m=mutableMapOf<String,Int>();listOf("players","tournaments","registrations","walletRequests").forEach{k->m[k]=runCatching{db.collection(k).get().await().size()}.getOrDefault(0)};counts=m}
+  else{val p=db.collection("players").document(u.uid).get().await();wallet=listOf("walletBalance","winningBalance","bonusBalance","referralBonusBalance").sumOf{p.getDouble(it)?:0.0};events=db.collection("tournaments").whereEqualTo("status","published").get().await().documents.map{it.data.orEmpty()+("id" to it.id)}.sortedBy{it["matchAt"].toString()}}
+ }
+ LaunchedEffect(user?.uid,admin){val u=user?:return@LaunchedEffect
+  if(admin&&(!u.email.equals(ownerEmail,true)||!u.isEmailVerified)){if(u.email.equals(ownerEmail,true)&&!u.isEmailVerified){runCatching{u.sendEmailVerification().await()};msg="Owner email verify karo. Verification link bheja gaya hai."}else msg="Sirf verified owner account allowed hai.";auth.signOut()}
+  else runCatching{refresh(u)}.onFailure{msg="Data load error: ${it.localizedMessage}"}}
+ MaterialTheme(colorScheme=darkColorScheme(primary=cyan,secondary=Color(0xFFEF4444),background=navy,surface=panel,onBackground=Color.White,onSurface=Color.White)){
+  Scaffold(containerColor=navy,topBar={TopAppBar(title={Column{Text("CLASH ARENA",fontWeight=FontWeight.Black,letterSpacing=2.sp);Text(if(admin)"ADMIN CONSOLE" else "PLAYER ARENA",fontSize=10.sp,color=cyan)}},actions={if(user!=null)IconButton(onClick={scope.launch{busy=true;runCatching{refresh(user!!)}.onFailure{msg=it.localizedMessage?:"Refresh failed"};busy=false}}){Icon(Icons.Default.Refresh,"Refresh")}},colors=TopAppBarDefaults.topAppBarColors(containerColor=navy))},
+  bottomBar={if(user!=null&&allowed&&!admin)NavigationBar(containerColor=panel){listOf("home" to "Play","wallet" to "Wallet","profile" to "Profile").forEach{(k,v)->NavigationBarItem(selected=page==k,onClick={page=k},icon={Icon(if(k=="wallet")Icons.Default.AccountBalanceWallet else if(k=="profile")Icons.Default.Person else Icons.Default.SportsEsports,v)},label={Text(v)})}}},
+  ){pad->
+   if(user==null) AuthUi(admin,signup,{signup=it;msg=""},email,{email=it},pass,{pass=it},name,{name=it},username,{username=it},mobile,{mobile=it},ffuid,{ffuid=it},ign,{ign=it},busy,msg,Modifier.padding(pad),
+    onSubmit={scope.launch{busy=true;msg="";try{
+     val em=email.trim().lowercase()
+     if(admin&&em!=ownerEmail)error("Owner email galat hai.")
+     if(signup&&admin)error("Admin signup disabled hai.")
+     if(signup){val u=auth.createUserWithEmailAndPassword(em,pass).await().user?:error("Account create nahi hua.")
+      try{db.collection("players").document(u.uid).set(mapOf("uid" to u.uid,"email" to em,"fullName" to name.trim(),"username" to username.trim(),"mobile" to mobile.trim(),"ffUid" to ffuid.trim(),"ign" to ign.trim(),"walletBalance" to 0,"depositedBalance" to 0,"winningBalance" to 0,"bonusBalance" to 0,"referralBonusBalance" to 0,"status" to "active","createdAt" to FieldValue.serverTimestamp())).await();u.sendEmailVerification().await();auth.signOut();signup=false;msg="Account ban gaya. Email verify karke login karo."}
+      catch(e:Exception){runCatching{u.delete().await()};auth.signOut();throw Exception("Profile save fail hua; account rollback kiya. Dobara try karo. ${e.localizedMessage}")}}
+     else{val u=auth.signInWithEmailAndPassword(em,pass).await().user?:error("Login fail")
+      if(admin&&!u.isEmailVerified){runCatching{u.sendEmailVerification().await()};auth.signOut();error("Owner email verified nahi hai. Inbox/Spam check karo.")}
+      if(!admin){val r=db.collection("players").document(u.uid);if(!r.get().await().exists())r.set(mapOf("uid" to u.uid,"email" to em,"fullName" to (u.displayName?:""),"username" to (u.displayName?:""),"mobile" to "","ffUid" to "","ign" to "","walletBalance" to 0,"depositedBalance" to 0,"winningBalance" to 0,"bonusBalance" to 0,"referralBonusBalance" to 0,"status" to "active","createdAt" to FieldValue.serverTimestamp())).await()}
+      msg=""}
+    }catch(e:Exception){msg=authError(e)}finally{busy=false}}},
+    onForgot={scope.launch{if(email.isBlank()){msg="Registered email likho.";return@launch};busy=true;runCatching{auth.sendPasswordResetEmail(email.trim()).await();msg="Reset email bhej diya. Spam bhi check karo."}.onFailure{msg=authError(it)};busy=false}})
+   else if(admin&&!allowed)Box(Modifier.fillMaxSize().padding(pad),contentAlignment=Alignment.Center){Text(msg.ifBlank{"Owner access verify ho raha hai…"},color=Color.White)}
+   else if(admin)AdminDashboard(counts,msg,{scope.launch{busy=true;runCatching{refresh(user!!)}.onFailure{msg=it.localizedMessage?:"Error"};busy=false}},{auth.signOut();msg=""},Modifier.padding(pad))
+   else PlayerDashboard(page,wallet,events,user!!,msg,{page=it},{auth.signOut();page="home"},Modifier.padding(pad))
+  }}
+ }
+}
+
+@Composable private fun AuthUi(admin:Boolean,signup:Boolean,setSignup:(Boolean)->Unit,email:String,setEmail:(String)->Unit,pass:String,setPass:(String)->Unit,name:String,setName:(String)->Unit,username:String,setUsername:(String)->Unit,mobile:String,setMobile:(String)->Unit,ff:String,setFf:(String)->Unit,ign:String,setIgn:(String)->Unit,busy:Boolean,msg:String,modifier:Modifier,onSubmit:()->Unit,onForgot:()->Unit){
+ Column(modifier.fillMaxSize().padding(22.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally){
+  Text("⚔",fontSize=46.sp,color=cyan);Text(if(admin)"OWNER ACCESS" else "ENTER THE ARENA",fontSize=27.sp,fontWeight=FontWeight.Black,color=Color.White);Text(if(admin)"Secure administrator sign in" else "Your tournaments. Your wallet. Your glory.",color=Color.LightGray)
+  if(!admin)Row{FilterChip(!signup,{setSignup(false)},{Text("Login")});Spacer(Modifier.width(8.dp));FilterChip(signup,{setSignup(true)},{Text("Create account")})}
+  if(signup&&!admin){Field("Full name",name,setName);Field("Username",username,setUsername);Field("Mobile",mobile,setMobile,KeyboardType.Phone);Field("Free Fire UID",ff,setFf,KeyboardType.Number);Field("In-game name",ign,setIgn)}
+  Field("Email",email,setEmail,KeyboardType.Email);OutlinedTextField(pass,setPass,Modifier.fillMaxWidth(),label={Text("Password")},singleLine=true,visualTransformation=PasswordVisualTransformation())
+  if(msg.isNotBlank())Text(msg,color=Color(0xFFFFB4AB),fontSize=13.sp)
+  Button(onClick=onSubmit,enabled=!busy,modifier=Modifier.fillMaxWidth().height(52.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(if(signup)"CREATE ACCOUNT" else "SIGN IN")}
+  if(!signup)TextButton(onClick=onForgot){Text("Forgot password?")}
+  if(admin)Text("Only verified owner email is allowed.",color=Color.Gray,fontSize=12.sp)
+ }
+}
+@Composable private fun Field(label:String,v:String,on:(String)->Unit,k:KeyboardType=KeyboardType.Text){OutlinedTextField(v,on,Modifier.fillMaxWidth(),label={Text(label)},singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=k))}
+@Composable private fun AdminDashboard(counts:Map<String,Int>,msg:String,refresh:()->Unit,logout:()->Unit,modifier:Modifier){
+ Column(modifier.fillMaxSize().padding(18.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){Text("COMMAND CENTER",fontSize=24.sp,fontWeight=FontWeight.Black,color=Color.White);Text("Verified owner session",color=cyan)
+ listOf("PLAYERS" to "players","TOURNAMENTS" to "tournaments","ENTRIES" to "registrations","WALLET QUEUE" to "walletRequests").chunked(2).forEach{row->Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){row.forEach{(label,key)->Card(Modifier.weight(1f),colors=CardDefaults.cardColors(containerColor=panel)){Column(Modifier.padding(18.dp)){Text(label,color=Color.LightGray,fontSize=10.sp);Text("${counts[key]?:0}",fontSize=28.sp,fontWeight=FontWeight.Black,color=Color.White)}}}}}
+ if(msg.isNotBlank())Text(msg,color=Color(0xFFFFB4AB));Button(onClick=refresh,modifier=Modifier.fillMaxWidth()){Text("REFRESH OVERVIEW")};OutlinedButton(onClick=logout,modifier=Modifier.fillMaxWidth()){Text("SIGN OUT")}
+ }}
+@Composable private fun PlayerDashboard(page:String,wallet:Double,events:List<Map<String,Any>>,user:FirebaseUser,msg:String,onPage:(String)->Unit,logout:()->Unit,modifier:Modifier){
+ LazyColumn(modifier.fillMaxSize().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(14.dp),contentPadding=PaddingValues(vertical=20.dp)){
+ item{Text(when(page){"wallet"->"MY WALLET";"profile"->"PLAYER PROFILE";else->"WELCOME TO THE ARENA"},color=cyan,fontWeight=FontWeight.Bold);Text(when(page){"wallet"->"₹${"%.2f".format(wallet)}";"profile"->user.displayName?:"Player";else->"CLASH ARENA"},fontSize=28.sp,fontWeight=FontWeight.Black,color=Color.White);Text(user.email?:"",color=Color.LightGray)}
+ if(page=="home"){item{Text("PUBLISHED TOURNAMENTS",color=Color.White,fontWeight=FontWeight.Bold)};if(events.isEmpty())item{Text("No published tournaments right now.",color=Color.LightGray)};items(events){t->Card(colors=CardDefaults.cardColors(containerColor=panel)){Column(Modifier.fillMaxWidth().padding(16.dp)){Text(t["name"]?.toString()?:"Tournament",color=Color.White,fontWeight=FontWeight.Bold,fontSize=17.sp);Text("${t["mode"]?:"Free Fire"} · Entry ₹${t["entryFee"]?:0}",color=cyan);Text("Prize ₹${t["prizePool"]?:0} · Slots ${t["joinedCount"]?:0}/${t["capacity"]?:"—"}",color=Color.LightGray,fontSize=12.sp)}}}}
+ if(page=="wallet")item{Card(colors=CardDefaults.cardColors(containerColor=panel)){Column(Modifier.padding(18.dp)){Text("TOTAL BALANCE",color=Color.LightGray);Text("₹${"%.2f".format(wallet)}",fontSize=30.sp,color=Color.White,fontWeight=FontWeight.Black);Text("Wallet payments and approvals stay protected by Firebase rules.",color=Color.LightGray,fontSize=12.sp)}}}
+ if(page=="profile")item{Card(colors=CardDefaults.cardColors(containerColor=panel)){Column(Modifier.padding(18.dp)){Text(user.displayName?:"Player",color=Color.White,fontSize=20.sp);Text(user.email?:"",color=Color.LightGray);Text("UID: ${user.uid}",color=Color.LightGray,fontSize=11.sp);OutlinedButton(onClick=logout){Text("SIGN OUT")}}}}
+ if(msg.isNotBlank())item{Text(msg,color=Color(0xFFFFB4AB))}
+ if(page=="home")item{OutlinedButton(onClick={onPage("wallet")},modifier=Modifier.fillMaxWidth()){Text("OPEN WALLET")}}
+ if(page!="profile")item{OutlinedButton(onClick={onPage("profile")},modifier=Modifier.fillMaxWidth()){Text("MY PROFILE")}}
+ }}
+private fun authError(e:Throwable):String{val s=e.message.orEmpty();return when{ s.contains("INVALID_LOGIN_CREDENTIALS")||s.contains("ERROR_INVALID_CREDENTIAL")->"Email ya password galat hai.";s.contains("EMAIL_ALREADY_IN_USE")->"Is email ka account pehle se hai. Login karo.";s.contains("WEAK_PASSWORD")->"Password kam se kam 6 characters ka hona chahiye.";s.contains("TOO_MANY_REQUESTS")->"Bahut attempts hue. Baad mein try karo.";s.contains("network",true)->"Internet check karo.";else->s.ifBlank{"Login/signup nahi ho saka. Dobara try karo."}}}
