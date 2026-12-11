@@ -209,3 +209,23 @@ input,select,.admin-form select{background:#071421;border-color:#29445e;color:#f
 :focus-visible{outline:2px solid #31cfff;outline-offset:3px}
 @media(max-width:760px){.tournament-search{max-width:none;margin:0 0 16px}.tournament-actions .btn{font-size:10px;min-height:43px;padding:10px}.admin-table-wrap{overscroll-behavior-x:contain}.admin-header #menuToggle{min-width:42px;min-height:42px;border-radius:12px;background:#15273a}.sidebar.open{box-shadow:24px 0 80px #000b}}
 @media(prefers-reduced-motion:reduce){.tournament-card,.player-nav,.side-link,.wallet-shortcuts button,.clash-match-status button{transition:none!important}}
+
+/* CLASH ARENA owner console refinement */
+.settings-panel{padding:clamp(16px,2.4vw,30px);border-radius:18px;box-shadow:0 18px 55px #0004}
+.settings-intro{margin-bottom:22px}.settings-intro h3{font-size:clamp(25px,3vw,34px);margin:6px 0}.settings-intro p,.settings-block-head small{color:#91a9c0;font-size:11px;line-height:1.6}
+.settings-block{min-width:0;padding:18px;border:1px solid #24425f;border-radius:14px;background:linear-gradient(145deg,#0d2033,#0a1725);margin:8px 0}
+.settings-block-head{display:grid;gap:5px;margin-bottom:14px}.settings-block-head>b{font:800 20px var(--display);letter-spacing:.7px;color:#f3f8ff}
+.game-banner-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game-banner-upload{display:grid;gap:8px;min-width:0;margin:0;padding:12px;border:1px solid #294965;border-radius:11px;background:#0a1725;color:#dceeff;font-size:11px;letter-spacing:.3px}
+.game-banner-upload input{font-size:10px;padding:8px;margin:0;max-width:100%}
+.game-banner-preview{width:100%;height:92px;object-fit:cover;border-radius:7px;border:1px solid #315b7c}
+.settings-block textarea[name="depositPackages"],.settings-block textarea[name="withdrawPackages"]{width:100%;min-height:190px;resize:vertical;padding:14px;border:1px solid #294965;border-radius:10px;background:#061321;color:#bceaff;font:12px/1.65 ui-monospace,Consolas,monospace;tab-size:2}
+.json-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.json-actions .btn{padding:9px 13px;font-size:9px}
+.settings-save-row{position:sticky;bottom:10px;z-index:3;padding:12px;border:1px solid #24425f;border-radius:12px;background:#081522ed;backdrop-filter:blur(12px)}
+.settings-save-row .btn{width:100%;min-height:48px}.settings-panel input:focus,.settings-panel textarea:focus,.settings-panel select:focus{outline:none;border-color:#27c8ff;box-shadow:0 0 0 3px #18bfff20}
+.game-banner-upload,.settings-block,.admin-panel,.stat-card{animation:caRise .35s ease both}
+.clash-game-tile.has-game-banner .game-art{min-height:116px;background:linear-gradient(180deg,#07111f22,#07111f55)!important;text-shadow:0 3px 12px #000}
+.clash-game-tile.has-game-banner{background-position:center;background-size:cover}
+@media(max-width:760px){.game-banner-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-block{padding:13px}.game-banner-preview{height:78px}.settings-save-row{bottom:76px}.settings-panel .admin-form{gap:8px}}
+@media(max-width:390px){.game-banner-admin-grid{grid-template-columns:1fr}.game-banner-upload{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.settings-block,.game-banner-upload,.admin-panel,.stat-card{animation:none}}
