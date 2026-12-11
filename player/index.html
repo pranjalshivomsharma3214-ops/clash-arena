@@ -13,8 +13,56 @@
 <div class="home-grid"><div class="home-main-col"><div class="content-heading"><div><div class="eyebrow">DON'T MISS OUT</div><h2>FEATURED <em>TOURNAMENTS</em></h2></div><button class="text-link" data-go="tournaments">VIEW ALL ↗</button></div><div class="cards" id="homeTournamentList"><div class="empty-card">Loading tournaments…</div></div></div><aside class="home-side-col"><div class="promo-panel"><span class="promo-kicker">THE BATTLE STARTS HERE</span><div class="promo-mark">FF</div><h2>READY TO<br><em>DOMINATE?</em></h2><p>BR Solo, Duo, Squad and Clash Squad battles are waiting.</p><button class="btn btn-red full" data-go="tournaments">EXPLORE MATCHES</button></div><div class="quick-panel"><h3>QUICK ACCESS</h3><button data-go="matches">▣ &nbsp; My Matches <span>→</span></button><button data-go="wallet">◈ &nbsp; Wallet <span>→</span></button><button data-go="leaderboard">♛ &nbsp; Leaderboard <span>→</span></button></div></aside></div></section>
 <section class="player-page" id="page-tournaments"><div class="page-intro"><div class="eyebrow">CHOOSE YOUR BATTLE</div><h1>ALL <em>TOURNAMENTS</em></h1><p>Review entry fee, prize pool, slots and match timing before joining.</p></div><div class="filter-row"><button class="chip active" data-mode="All">All modes</button><button class="chip" data-mode="BR Solo">BR Solo</button><button class="chip" data-mode="BR Duo">BR Duo</button><button class="chip" data-mode="BR Squad">BR Squad</button><button class="chip" data-mode="Clash Squad 1v1">CS 1v1</button><button class="chip" data-mode="Clash Squad 2v2">CS 2v2</button><button class="chip" data-mode="Clash Squad 4v4">CS 4v4</button><button class="chip" data-mode="Custom Room">Custom Room</button></div><div class="cards tournament-grid" id="tournamentList"><div class="empty-card">Loading tournaments…</div></div></section>
 <section class="player-page" id="page-matches"><div class="page-intro"><div class="eyebrow">YOUR COMPETITION HISTORY</div><h1>MY <em>MATCHES</em></h1><p>Upcoming entries, room credentials and verified match results.</p></div><div id="myMatchesList" class="stack-list"><div class="empty-state"><h2>LOGIN TO VIEW MATCHES</h2></div></div></section>
-<section class="player-page" id="page-wallet"><div class="page-intro"><div class="eyebrow">YOUR REWARDS & ACTIVITY</div><h1>MY <em>WALLET</em></h1><p>All amounts are shown in Indian Rupees (₹).</p></div><div class="wallet-overview"><div><small>AVAILABLE BALANCE</small><strong>₹<span id="walletBalance">0.00</span></strong><p>Deposits are credited after owner verification.</p></div><div class="wallet-emblem">◈</div></div><div class="wallet-actions-grid"><div class="admin-panel"><h3>ADD MONEY</h3><div id="depositInstructions" class="notice">UPI payment details will be shown here when configured by the owner.</div><form id="depositForm" class="stack-form"><label>Amount (₹)<input name="amount" type="number" min="1" max="50000" step="1" required></label><label>UPI UTR / Transaction ID<input name="utr" required minlength="6" placeholder="Enter payment reference"></label><button class="btn btn-red full">SUBMIT DEPOSIT REQUEST</button></form><p class="tiny-note">Pay only to the official UPI ID shown above. Your wallet is credited after manual verification.</p></div><div class="admin-panel"><h3>WITHDRAW MONEY</h3><form id="withdrawForm" class="stack-form"><label>Amount (₹)<input name="amount" type="number" min="1" step="1" required></label><label>UPI ID<input name="upiId" required placeholder="name@bank"></label><label>Account holder name<input name="holder" required></label><button class="btn btn-outline full">REQUEST WITHDRAWAL</button></form><p class="tiny-note">Withdrawals are reviewed and paid manually by the owner.</p></div></div><div class="content-heading"><h2>WALLET <em>HISTORY</em></h2></div><div id="walletHistory" class="stack-list"><div class="empty-card">No transactions yet.</div></div><div class="content-heading"><h2>MY <em>REQUESTS</em></h2></div><div id="walletRequests" class="stack-list"></div></section>
-<section class="player-page" id="page-leaderboard"><div class="page-intro"><div class="eyebrow">THE TOP FRAGGERS</div><h1>HALL OF <em>FAME</em></h1><p>Standings are calculated from admin-verified match results.</p></div><div id="leaderboardList" class="admin-panel">Leaderboard will appear after results are published.</div></section>
+<section class="player-page wallet-page" id="page-wallet">
+<div class="wallet-hero">
+ <div class="wallet-pagebar"><button class="wallet-back" data-go="home" aria-label="Back">←</button><h1>My Wallet</h1><span></span></div>
+ <div class="wallet-total"><div class="coin-line"><span class="coin-icon">C</span><strong id="walletTotal">0</strong></div><b>TOTAL BALANCE</b></div>
+ <div class="wallet-splits">
+  <article><span><i class="coin-mini">C</i><b id="walletDeposited">0</b></span><small>Deposited</small></article>
+  <article><span><i class="coin-mini">C</i><b id="walletWinning">0</b></span><small>Winning</small></article>
+  <article><span><i class="coin-mini">C</i><b id="walletBonus">0</b></span><small>Bonus</small></article>
+ </div>
+</div>
+<div class="wallet-body">
+ <h2>My Wallet</h2>
+ <div class="wallet-shortcuts">
+  <button data-wallet-tab="deposit"><span>▣</span><b>Add Coins</b></button>
+  <button data-wallet-tab="withdraw"><span>⇧</span><b>Withdraw</b></button>
+  <button data-wallet-tab="history"><span>◷</span><b>Transactions</b></button>
+ </div>
+ <div class="wallet-panel-view active" id="walletDepositView">
+  <div class="wallet-section-title"><h3>Add Money</h3><p>Select recharge amount</p></div>
+  <div id="depositPackages" class="wallet-package-list"><div class="wallet-empty">Loading recharge options…</div></div>
+  <form id="depositForm" class="wallet-proof-form hidden">
+   <div class="wallet-selected">Selected amount <strong id="selectedDepositAmount">₹0</strong></div>
+   <div id="depositInstructions" class="wallet-payment-box">Admin payment details are not configured yet.</div>
+   <img id="depositQr" class="wallet-qr hidden" alt="Official payment QR code">
+   <label>UPI Transaction ID / UTR<input name="utr" required minlength="6" maxlength="80" placeholder="Enter UTR / transaction reference"></label>
+   <label>Paid from UPI ID<input name="payerUpi" required maxlength="100" placeholder="yourname@upi"></label>
+   <label>Payment screenshot<input name="proof" type="file" accept="image/*" required></label>
+   <button class="btn btn-red full" type="submit">SUBMIT PAYMENT PROOF</button>
+   <p class="tiny-note">Coins are added only after the admin verifies your payment.</p>
+  </form>
+ </div>
+ <div class="wallet-panel-view" id="walletWithdrawView">
+  <div class="wallet-section-title"><h3>Withdrawal</h3><p>Only winning coins can be withdrawn.</p></div>
+  <div class="wallet-winning-note">Available winning balance: <strong id="withdrawAvailable">0</strong> coins</div>
+  <form id="withdrawForm" class="wallet-proof-form">
+   <label>Select withdrawal amount<select name="amount" id="withdrawAmount" required><option value="">Choose amount</option></select></label>
+   <label>UPI ID<input name="upiId" required maxlength="100" placeholder="yourname@upi"></label>
+   <label>Account holder name<input name="holder" required maxlength="100" placeholder="Name on UPI account"></label>
+   <button class="btn btn-red full" type="submit">REQUEST WITHDRAWAL</button>
+   <p class="tiny-note">Your winning coins are reserved while the request is pending. Rejected requests are refunded.</p>
+  </form>
+ </div>
+ <div class="wallet-panel-view" id="walletHistoryView">
+  <div class="wallet-section-title"><h3>My Transactions</h3><p>Deposits, withdrawals, entries and winnings</p></div>
+  <div class="wallet-history-tabs"><button class="active" data-history-filter="all">All</button><button data-history-filter="deposit">Deposits</button><button data-history-filter="withdrawal">Withdrawals</button></div>
+  <div id="walletHistory" class="wallet-history-list"><div class="wallet-empty">No transactions yet.</div></div>
+  <h3 class="wallet-subheading">My Requests</h3><div id="walletRequests" class="wallet-history-list"></div>
+ </div>
+</div>
+</section><section class="player-page" id="page-leaderboard"><div class="page-intro"><div class="eyebrow">THE TOP FRAGGERS</div><h1>HALL OF <em>FAME</em></h1><p>Standings are calculated from admin-verified match results.</p></div><div id="leaderboardList" class="admin-panel">Leaderboard will appear after results are published.</div></section>
 <section class="player-page" id="page-notifications"><div class="page-intro"><div class="eyebrow">ARENA UPDATES</div><h1>MY <em>NOTIFICATIONS</em></h1><p>Room details, tournament updates, payments and match results.</p></div><div id="notificationsList" class="stack-list"></div></section>
 <section class="player-page" id="page-profile"><div class="page-intro"><div class="eyebrow">YOUR PLAYER IDENTITY</div><h1>MY <em>PROFILE</em></h1><p>Your account and Free Fire player details.</p></div><div class="profile-card"><div class="profile-avatar">CA</div><div><h2 id="profileName">Guest Player</h2><p id="profileEmail" class="muted">Sign in to view account details</p><span class="tag">FREE FIRE PLAYER</span></div></div><div class="profile-details"><div><small>USERNAME</small><b id="profileUsername">—</b></div><div><small>FREE FIRE UID</small><b id="profileUid">—</b></div><div><small>IN-GAME NAME</small><b id="profileIgn">—</b></div><div><small>MOBILE</small><b id="profileMobile">—</b></div></div><button class="btn btn-red" id="profileLogin">LOGIN TO VIEW PROFILE</button></section>
 <section class="player-page" id="page-support"><div class="page-intro"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>PLAYER <em>SUPPORT</em></h1><p>Get help with your account, wallet or tournaments.</p></div><div class="support-grid"><article class="support-card"><span>✉</span><h3>ACCOUNT HELP</h3><p>Login, signup and player profile support.</p><a href="https://wa.me/918679753277" target="_blank" rel="noopener">CONTACT SUPPORT ↗</a></article><article class="support-card"><span>⚔</span><h3>TOURNAMENT HELP</h3><p>Schedules, room access, rules and results.</p><a href="https://wa.me/918679753277" target="_blank" rel="noopener">CONTACT SUPPORT ↗</a></article><article class="support-card"><span>◈</span><h3>COMMUNITY</h3><p>Join the official CLASH ARENA WhatsApp community.</p><a id="communityLink" href="https://wa.me/918679753277" target="_blank" rel="noopener">OPEN COMMUNITY ↗</a></article></div></section>
