@@ -1,1 +1,1 @@
-{"name":"CLASH ARENA","short_name":"CLASH ARENA","start_url":"./","scope":"./","display":"standalone","background_color":"#07111f","theme_color":"#09090d","description":"Your Battle. Your Glory."}
+{"name":"CLASH ARENA","short_name":"CLASH ARENA","start_url":"./","scope":"./","display":"standalone","background_color":"#151f40","theme_color":"#151f40","description":"Your Battle. Your Glory.","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
