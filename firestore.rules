@@ -30,14 +30,8 @@ service cloud.firestore {
    allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
    allow update,delete: if owner();
   }
-  match /walletTransactions/{id}{
-   allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
-   allow create,update,delete: if owner();
-  }
-  match /matchRooms/{id}{
-   allow create,update,delete: if owner();
-   allow read: if owner() || (signedIn() && exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id)) && resource.data.releaseAt <= request.time);
-  }
+  match /walletTransactions/{id}{allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);allow create,update,delete: if owner();}
+  match /matchRooms/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id)) && resource.data.releaseAt <= request.time);}
   match /results/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /leaderboard/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /notifications/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);}
