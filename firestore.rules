@@ -26,7 +26,7 @@ service cloud.firestore {
    allow update,delete: if owner();
   }
   match /walletRequests/{id}{
-   allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0 && ((request.resource.data.type == 'deposit' && request.resource.data.proofUrl is string && request.resource.data.utr is string) || (request.resource.data.type == 'withdrawal' && request.resource.data.upiId is string && request.resource.data.holder is string && request.resource.data.payoutAmount is number));
+   allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0 && ((request.resource.data.type == 'deposit' && request.resource.data.proofDataUrl is string && request.resource.data.proofDataUrl.size() < 750000 && request.resource.data.utr is string) || (request.resource.data.type == 'withdrawal' && request.resource.data.upiId is string && request.resource.data.holder is string && request.resource.data.payoutAmount is number));
    allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
    allow update,delete: if owner();
   }
