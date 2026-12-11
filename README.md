@@ -17,12 +17,12 @@ CLASH ARENA is a mobile-first Free Fire tournament platform built with vanilla H
 
 ## Important production notes
 - Firebase web configuration is public client configuration. Never add service-account credentials or payment secrets to this repository.
-- Owner access is restricted in the UI and Firestore rules to the configured owner email. Keep the same email in `shared/firebase-config.js` and `firestore.rules`.
+- Owner access requires the configured owner email to be verified in Firebase Authentication. The Firestore and Storage rules also require the verified-email token claim. Keep the same email in `shared/firebase-config.js`, `firestore.rules`, and `storage.rules`.
 - The browser app is not a trusted payment verifier. UPI screenshots and UTRs must be checked by the owner against the actual payment record before approving a deposit.
 - For real-money production use, move wallet credits/debits, entry-fee capture, payout and idempotency enforcement into trusted Cloud Functions or another authenticated server. Do not treat a client-side approval screen as a payment gateway.
 - Review Firestore rules with the Firebase Emulator Suite before opening the platform to the public. Never weaken wallet or owner-only rules to work around a permissions error.
 
-## Deploy and test
+## Deploy Firebase security rules\n1. Install Firebase CLI and sign in with the project owner account.\n2. Run `firebase deploy --only firestore:rules,storage` from the repository root.\n3. Verify the owner account email is verified in Firebase Authentication before opening the admin console.\n\n## Deploy and test
 1. Push changes to the default GitHub branch and confirm the GitHub Pages deployment completed.
 2. Open the player portal and owner console in a fresh browser session.
 3. Test email login, password reset, player signup, profile update, tournament filters/search, joining, wallet requests, owner approvals, room release timing and result publishing.
