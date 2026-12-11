@@ -100,7 +100,6 @@ class MainActivity:ComponentActivity(){
    else PlayerDashboard(page,wallet,events,user!!,msg,{page=it},{auth.signOut();page="home"},Modifier.padding(pad))
   }}
  }
-}
 
 @Composable private fun AuthUi(admin:Boolean,signup:Boolean,setSignup:(Boolean)->Unit,email:String,setEmail:(String)->Unit,pass:String,setPass:(String)->Unit,name:String,setName:(String)->Unit,username:String,setUsername:(String)->Unit,mobile:String,setMobile:(String)->Unit,ff:String,setFf:(String)->Unit,ign:String,setIgn:(String)->Unit,busy:Boolean,msg:String,modifier:Modifier,onSubmit:()->Unit,onForgot:()->Unit){
  Column(modifier.fillMaxSize().padding(22.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally){
