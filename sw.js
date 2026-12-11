@@ -1,4 +1,4 @@
-const CACHE="clash-arena-pwa-v6";
+const CACHE="clash-arena-pwa-v7";
 const BASE=new URL("./",self.registration.scope);
 const SHELL=["./","./player/","./player/index.html","./player/manifest.webmanifest","./player/app.js","./player/download.html","./player/icon.svg","./shared/styles.css","./shared/firebase-config.js","./shared/clash-arena-mark.svg"].map(p=>new URL(p,BASE).toString());
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));self.skipWaiting()});
