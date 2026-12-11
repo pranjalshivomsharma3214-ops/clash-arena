@@ -8,9 +8,34 @@
 <div class="sidebar-bottom"><div class="sidebar-player"><div class="avatar">CA</div><div><b id="sidePlayerName">Guest Player</b><small id="sidePlayerStatus">Sign in to compete</small></div></div><button id="sidebarLogin" class="btn btn-red full">LOGIN / SIGN UP</button><button id="logoutBtn" class="btn btn-outline full hidden">LOG OUT</button><div class="sidebar-foot">FREE FIRE COMMUNITY PLATFORM · v1.0</div></div></aside>
 <div class="player-main"><header class="player-topbar"><div class="mobile-brand"><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><span class="brand-mark">CA</span><b>CLASH <em>ARENA</em></b></div><div class="topbar-context"><small>PLAYER PORTAL</small><strong id="pageHeading">Dashboard</strong></div><div class="top-actions"><a class="download-link" href="./download.html">DOWNLOAD APP</a><button id="langBtn" class="ghost">हिंदी</button><button id="loginOpen" class="btn btn-outline">LOGIN</button><div class="top-avatar" id="topAvatar">G</div></div></header>
 <main class="player-content">
-<section class="player-page active" id="page-home"><div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> FREE FIRE · INDIA</div><h1>WELCOME TO YOUR <em>ARENA.</em></h1><p class="muted">Find your tournament, join your squad and prove your skills.</p></div><button class="btn btn-red" data-go="tournaments">FIND A MATCH ↗</button></div>
-<div class="player-stat-grid"><article class="player-stat"><small>AVAILABLE BALANCE</small><strong>₹<span id="balance">0.00</span></strong><span class="stat-foot">Wallet balance</span></article><article class="player-stat"><small>MY MATCHES</small><strong id="myMatchCount">0</strong><span class="stat-foot">Tournament entries</span></article><article class="player-stat"><small>WINS</small><strong id="myWins">0</strong><span class="stat-foot">Verified results</span></article><article class="player-stat"><small>PLAYER RANK</small><strong id="myRank">—</strong><span class="stat-foot">Leaderboard position</span></article></div>
-<div class="home-grid"><div class="home-main-col"><div class="content-heading"><div><div class="eyebrow">DON'T MISS OUT</div><h2>FEATURED <em>TOURNAMENTS</em></h2></div><button class="text-link" data-go="tournaments">VIEW ALL ↗</button></div><div class="cards" id="homeTournamentList"><div class="empty-card">Loading tournaments…</div></div></div><aside class="home-side-col"><div class="promo-panel"><span class="promo-kicker">THE BATTLE STARTS HERE</span><div class="promo-mark">FF</div><h2>READY TO<br><em>DOMINATE?</em></h2><p>BR Solo, Duo, Squad and Clash Squad battles are waiting.</p><button class="btn btn-red full" data-go="tournaments">EXPLORE MATCHES</button></div><div class="quick-panel"><h3>QUICK ACCESS</h3><button data-go="matches">▣ &nbsp; My Matches <span>→</span></button><button data-go="wallet">◈ &nbsp; Wallet <span>→</span></button><button data-go="leaderboard">♛ &nbsp; Leaderboard <span>→</span></button></div></aside></div></section>
+<section class="player-page active clash-home" id="page-home">
+ <div class="clash-home-head">
+  <div class="clash-emblem">CA</div>
+  <div class="clash-greeting"><small>Welcome Back,</small><strong>Clash Arena</strong></div>
+  <button class="clash-bell" data-go="notifications" aria-label="Notifications">♟<i id="notificationCount">0</i></button>
+  <button class="clash-wallet-pill" data-go="wallet"><span>₹</span><b id="balance">0.00</b></button>
+ </div>
+ <div class="clash-announcement"><span class="announce-icon">⚑</span><div><small>CLASH ARENA</small><b>📌 Latest Announcements</b></div><button data-go="notifications">›</button></div>
+ <a class="clash-support-banner" href="https://wa.me/918679753277" target="_blank" rel="noopener"><div class="support-banner-orb">CA</div><div><small>CLASH ARENA PLAYER SUPPORT</small><strong>NEED HELP?</strong><span>WhatsApp support · 8679753277</span><em>OPEN SUPPORT ↗</em></div></a>
+ <h2 class="clash-section-heading">My Matches</h2>
+ <div class="clash-match-status">
+  <button data-go="matches"><span class="status-icon upcoming">▣</span><b>Upcoming</b><small id="myMatchCount">0</small></button>
+  <button data-go="matches"><span class="status-icon ongoing">⟳</span><b>Ongoing</b><small>0</small></button>
+  <button data-go="matches"><span class="status-icon completed">✓</span><b>Completed</b><small id="myWins">0</small></button>
+ </div>
+ <div class="clash-games-title"><h2 class="clash-section-heading">Esport Games</h2><span>FREE FIRE</span></div>
+ <div class="clash-games-grid">
+  <button class="clash-game-tile game-full" data-game-mode="BR Solo"><span class="game-art">FF</span><b>FULL MAP</b></button>
+  <button class="clash-game-tile game-cs" data-game-mode="Clash Squad 1v1"><span class="game-art">CS</span><b>CS 1V1</b></button>
+  <button class="clash-game-tile game-lw" data-game-mode="Clash Squad 1v1"><span class="game-art">LW</span><b>LW 1V1</b></button>
+  <button class="clash-game-tile game-squad" data-game-mode="BR Squad"><span class="game-art">FF</span><b>FF SQUAD</b></button>
+  <button class="clash-game-tile game-head" data-game-mode="Clash Squad 1v1"><span class="game-art">CS</span><b>CS 1V1 HEAD</b></button>
+  <button class="clash-game-tile game-lwhead" data-game-mode="Clash Squad 4v4"><span class="game-art">LW</span><b>LW HEAD</b></button>
+ </div>
+ <div class="clash-featured-head"><h2 class="clash-section-heading">Featured Tournaments</h2><button data-go="tournaments">VIEW ALL ›</button></div>
+ <div class="cards" id="homeTournamentList"><div class="empty-card">Loading tournaments…</div></div>
+ <div class="clash-home-stats"><span>WINS <b id="myRank">—</b></span><span>AVAILABLE WALLET <b>₹<i id="homeWalletAmount">0</i></b></span></div>
+</section>
 <section class="player-page" id="page-tournaments"><div class="page-intro"><div class="eyebrow">CHOOSE YOUR BATTLE</div><h1>ALL <em>TOURNAMENTS</em></h1><p>Review entry fee, prize pool, slots and match timing before joining.</p></div><div class="filter-row"><button class="chip active" data-mode="All">All modes</button><button class="chip" data-mode="BR Solo">BR Solo</button><button class="chip" data-mode="BR Duo">BR Duo</button><button class="chip" data-mode="BR Squad">BR Squad</button><button class="chip" data-mode="Clash Squad 1v1">CS 1v1</button><button class="chip" data-mode="Clash Squad 2v2">CS 2v2</button><button class="chip" data-mode="Clash Squad 4v4">CS 4v4</button><button class="chip" data-mode="Custom Room">Custom Room</button></div><div class="cards tournament-grid" id="tournamentList"><div class="empty-card">Loading tournaments…</div></div></section>
 <section class="player-page" id="page-matches"><div class="page-intro"><div class="eyebrow">YOUR COMPETITION HISTORY</div><h1>MY <em>MATCHES</em></h1><p>Upcoming entries, room credentials and verified match results.</p></div><div id="myMatchesList" class="stack-list"><div class="empty-state"><h2>LOGIN TO VIEW MATCHES</h2></div></div></section>
 <section class="player-page wallet-page" id="page-wallet">
@@ -64,7 +89,28 @@
 </div>
 </section><section class="player-page" id="page-leaderboard"><div class="page-intro"><div class="eyebrow">THE TOP FRAGGERS</div><h1>HALL OF <em>FAME</em></h1><p>Standings are calculated from admin-verified match results.</p></div><div id="leaderboardList" class="admin-panel">Leaderboard will appear after results are published.</div></section>
 <section class="player-page" id="page-notifications"><div class="page-intro"><div class="eyebrow">ARENA UPDATES</div><h1>MY <em>NOTIFICATIONS</em></h1><p>Room details, tournament updates, payments and match results.</p></div><div id="notificationsList" class="stack-list"></div></section>
-<section class="player-page" id="page-profile"><div class="page-intro"><div class="eyebrow">YOUR PLAYER IDENTITY</div><h1>MY <em>PROFILE</em></h1><p>Your account and Free Fire player details.</p></div><div class="profile-card"><div class="profile-avatar">CA</div><div><h2 id="profileName">Guest Player</h2><p id="profileEmail" class="muted">Sign in to view account details</p><span class="tag">FREE FIRE PLAYER</span></div></div><div class="profile-details"><div><small>USERNAME</small><b id="profileUsername">—</b></div><div><small>FREE FIRE UID</small><b id="profileUid">—</b></div><div><small>IN-GAME NAME</small><b id="profileIgn">—</b></div><div><small>MOBILE</small><b id="profileMobile">—</b></div></div><button class="btn btn-red" id="profileLogin">LOGIN TO VIEW PROFILE</button></section>
+<section class="player-page clash-profile" id="page-profile">
+ <div class="clash-profile-cover"><div class="clash-profile-welcome"><small>Welcome Back,</small><h1>Clash Arena</h1></div><div class="clash-profile-avatar">CA</div></div>
+ <div class="clash-profile-stats"><div><b id="profileMatches">0</b><span>Matches Played</span></div><div><b id="profileKills">0</b><span>Total Killed</span></div><div><b id="profileWinnings">₹0</b><span>Amount Won</span></div></div>
+ <div class="clash-profile-group"><small>ACCOUNT</small>
+  <button data-profile-go="profile-details"><span>◉</span><b>My Profile</b><i>›</i></button>
+  <button data-go="wallet"><span>▣</span><b>My Wallet</b><i>›</i></button>
+  <button data-go="matches"><span>▥</span><b>My Statistics</b><i>›</i></button>
+  <button data-go="leaderboard"><span>🏆</span><b>Top Players</b><i>›</i></button>
+  <button data-go="support"><span>♧</span><b>Refer & Earn</b><i>›</i></button>
+ </div>
+ <div class="clash-profile-group"><small>PREFERENCES</small>
+  <button data-go="notifications"><span>⚑</span><b>Announcement</b><i>›</i></button>
+  <button data-go="notifications"><span>♧</span><b>Important Notice</b><i>›</i></button>
+ </div>
+ <div class="clash-profile-group"><small>SUPPORT & LEGAL</small>
+  <button data-go="support"><span>☏</span><b>Help & Support</b><i>›</i></button>
+  <button id="profileLogin" class="profile-login-action"><span>⇥</span><b>Login / Sign up</b><i>›</i></button>
+  <button id="profileLogout" class="profile-login-action hidden"><span>↪</span><b>Logout</b><i>›</i></button>
+ </div>
+ <div class="profile-details clash-profile-details"><div><small>USERNAME</small><b id="profileUsername">—</b></div><div><small>FREE FIRE UID</small><b id="profileUid">—</b></div><div><small>IN-GAME NAME</small><b id="profileIgn">—</b></div><div><small>MOBILE</small><b id="profileMobile">—</b></div></div>
+ <h2 class="clash-profile-name" id="profileName">Guest Player</h2><p id="profileEmail" class="muted">Sign in to view your account</p>
+</section>
 <section class="player-page" id="page-support"><div class="page-intro"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>PLAYER <em>SUPPORT</em></h1><p>Get help with your account, wallet or tournaments.</p></div><div class="support-grid"><article class="support-card"><span>✉</span><h3>ACCOUNT HELP</h3><p>Login, signup and player profile support.</p><a href="https://wa.me/918679753277" target="_blank" rel="noopener">CONTACT SUPPORT ↗</a></article><article class="support-card"><span>⚔</span><h3>TOURNAMENT HELP</h3><p>Schedules, room access, rules and results.</p><a href="https://wa.me/918679753277" target="_blank" rel="noopener">CONTACT SUPPORT ↗</a></article><article class="support-card"><span>◈</span><h3>COMMUNITY</h3><p>Join the official CLASH ARENA WhatsApp community.</p><a id="communityLink" href="https://wa.me/918679753277" target="_blank" rel="noopener">OPEN COMMUNITY ↗</a></article></div></section>
 </main><footer class="player-footer"><span>© 2026 CLASH ARENA. PLAY FAIR. FIGHT HARD.</span><span>YOUR BATTLE. YOUR GLORY.</span></footer></div>
 <nav class="mobile-bottom-nav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="tournaments"><span>⚔</span>Matches</button><button data-page="wallet"><span>◈</span>Wallet</button><button data-page="profile"><span>◎</span>Profile</button></nav>
