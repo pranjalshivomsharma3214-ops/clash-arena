@@ -11,6 +11,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +27,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FieldValue
 import kotlinx.coroutines.launch
@@ -63,7 +67,7 @@ class MainActivity:ComponentActivity(){
  DisposableEffect(auth){val l=FirebaseAuth.AuthStateListener{user=it.currentUser};auth.addAuthStateListener(l);onDispose{auth.removeAuthStateListener(l)}}
  suspend fun refresh(u:FirebaseUser){
   if(admin){val m=mutableMapOf<String,Int>();listOf("players","tournaments","registrations","walletRequests").forEach{k->m[k]=runCatching{db.collection(k).get().await().size()}.getOrDefault(0)};counts=m}
-  else{val p=db.collection("players").document(u.uid).get().await();wallet=listOf("walletBalance","winningBalance","bonusBalance","referralBonusBalance").sumOf{p.getDouble(it)?:0.0};events=db.collection("tournaments").whereEqualTo("status","published").get().await().documents.map{it.data.orEmpty()+("id" to it.id)}.sortedBy{it["matchAt"].toString()}}
+  else{val p=db.collection("players").document(u.uid).get().await();if(p.getString("status")=="suspended"){auth.signOut();error("Account suspended hai. Support se contact karo.")};val winning=(p.get("winningBalance") as? Number)?.toDouble()?:0.0;val bonus=(p.get("bonusBalance") as? Number)?.toDouble()?:0.0;val legacy=(p.get("walletBalance") as? Number)?.toDouble()?:0.0;val deposited=maxOf((p.get("depositedBalance") as? Number)?.toDouble()?:0.0, (legacy-winning-bonus).coerceAtLeast(0.0));wallet=deposited+winning+bonus;events=db.collection("tournaments").whereEqualTo("status","published").get().await().documents.map{it.data.orEmpty()+("id" to it.id)}.sortedBy{it["matchAt"].toString()}}
  }
  LaunchedEffect(user?.uid,admin){val u=user?:return@LaunchedEffect
   if(admin&&(!u.email.equals(ownerEmail,true)||!u.isEmailVerified)){if(u.email.equals(ownerEmail,true)&&!u.isEmailVerified){runCatching{u.sendEmailVerification().await()};msg="Owner email verify karo. Verification link bheja gaya hai."}else msg="Sirf verified owner account allowed hai.";auth.signOut()}
@@ -75,11 +79,16 @@ class MainActivity:ComponentActivity(){
    if(user==null) AuthUi(admin,signup,{signup=it;msg=""},email,{email=it},pass,{pass=it},name,{name=it},username,{username=it},mobile,{mobile=it},ffuid,{ffuid=it},ign,{ign=it},busy,msg,Modifier.padding(pad),
     onSubmit={scope.launch{busy=true;msg="";try{
      val em=email.trim().lowercase()
+     if(!android.util.Patterns.EMAIL_ADDRESS.matcher(em).matches())error("Valid email address enter karo.")
+     if(pass.length<6)error("Password kam se kam 6 characters ka hona chahiye.")
      if(admin&&em!=ownerEmail)error("Owner email galat hai.")
      if(signup&&admin)error("Admin signup disabled hai.")
-     if(signup){val u=auth.createUserWithEmailAndPassword(em,pass).await().user?:error("Account create nahi hua.")
-      try{db.collection("players").document(u.uid).set(mapOf("uid" to u.uid,"email" to em,"fullName" to name.trim(),"username" to username.trim(),"mobile" to mobile.trim(),"ffUid" to ffuid.trim(),"ign" to ign.trim(),"walletBalance" to 0,"depositedBalance" to 0,"winningBalance" to 0,"bonusBalance" to 0,"referralBonusBalance" to 0,"status" to "active","createdAt" to FieldValue.serverTimestamp())).await();u.sendEmailVerification().await();auth.signOut();signup=false;msg="Account ban gaya. Email verify karke login karo."}
-      catch(e:Exception){runCatching{u.delete().await()};auth.signOut();throw Exception("Profile save fail hua; account rollback kiya. Dobara try karo. ${e.localizedMessage}")}}
+     if(signup){if(name.isBlank()||username.isBlank()||mobile.isBlank()||ffuid.isBlank()||ign.isBlank())error("Saari profile details fill karo.")
+      val u=auth.createUserWithEmailAndPassword(em,pass).await().user?:error("Account create nahi hua.")
+      try{db.collection("players").document(u.uid).set(mapOf("uid" to u.uid,"email" to em,"fullName" to name.trim(),"username" to username.trim(),"mobile" to mobile.trim(),"ffUid" to ffuid.trim(),"ign" to ign.trim(),"walletBalance" to 0,"depositedBalance" to 0,"winningBalance" to 0,"bonusBalance" to 0,"referralBonusBalance" to 0,"status" to "active","createdAt" to FieldValue.serverTimestamp())).await()}
+      catch(e:Exception){runCatching{u.delete().await()};auth.signOut();throw Exception("Player profile save nahi hua. Account rollback kiya. Firebase rules publish hain ya nahi check karo. ${e.localizedMessage}")}
+      val verificationSent=runCatching{u.sendEmailVerification().await()}.isSuccess
+      auth.signOut();signup=false;msg=if(verificationSent)"Account ban gaya. Email verify karke login karo." else "Account ban gaya, lekin verification email send nahi hua. Login karke baad mein resend try karo."}
      else{val u=auth.signInWithEmailAndPassword(em,pass).await().user?:error("Login fail")
       if(admin&&!u.isEmailVerified){runCatching{u.sendEmailVerification().await()};auth.signOut();error("Owner email verified nahi hai. Inbox/Spam check karo.")}
       if(!admin){val r=db.collection("players").document(u.uid);if(!r.get().await().exists())r.set(mapOf("uid" to u.uid,"email" to em,"fullName" to (u.displayName?:""),"username" to (u.displayName?:""),"mobile" to "","ffUid" to "","ign" to "","walletBalance" to 0,"depositedBalance" to 0,"winningBalance" to 0,"bonusBalance" to 0,"referralBonusBalance" to 0,"status" to "active","createdAt" to FieldValue.serverTimestamp())).await()}
@@ -95,7 +104,7 @@ class MainActivity:ComponentActivity(){
 
 @Composable private fun AuthUi(admin:Boolean,signup:Boolean,setSignup:(Boolean)->Unit,email:String,setEmail:(String)->Unit,pass:String,setPass:(String)->Unit,name:String,setName:(String)->Unit,username:String,setUsername:(String)->Unit,mobile:String,setMobile:(String)->Unit,ff:String,setFf:(String)->Unit,ign:String,setIgn:(String)->Unit,busy:Boolean,msg:String,modifier:Modifier,onSubmit:()->Unit,onForgot:()->Unit){
  Column(modifier.fillMaxSize().padding(22.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally){
-  Text("⚔",fontSize=46.sp,color=cyan);Text(if(admin)"OWNER ACCESS" else "ENTER THE ARENA",fontSize=27.sp,fontWeight=FontWeight.Black,color=Color.White);Text(if(admin)"Secure administrator sign in" else "Your tournaments. Your wallet. Your glory.",color=Color.LightGray)
+  Image(painterResource(com.clasharena.app.R.drawable.ic_launcher),contentDescription="Clash Arena emblem",modifier=Modifier.size(112.dp),contentScale=ContentScale.Fit);Text(if(admin)"OWNER ACCESS" else "ENTER THE ARENA",fontSize=27.sp,fontWeight=FontWeight.Black,color=Color.White);Text(if(admin)"Secure administrator sign in" else "Your tournaments. Your wallet. Your glory.",color=Color.LightGray)
   if(!admin)Row{FilterChip(!signup,{setSignup(false)},{Text("Login")});Spacer(Modifier.width(8.dp));FilterChip(signup,{setSignup(true)},{Text("Create account")})}
   if(signup&&!admin){Field("Full name",name,setName);Field("Username",username,setUsername);Field("Mobile",mobile,setMobile,KeyboardType.Phone);Field("Free Fire UID",ff,setFf,KeyboardType.Number);Field("In-game name",ign,setIgn)}
   Field("Email",email,setEmail,KeyboardType.Email);OutlinedTextField(pass,setPass,Modifier.fillMaxWidth(),label={Text("Password")},singleLine=true,visualTransformation=PasswordVisualTransformation())
@@ -121,4 +130,4 @@ class MainActivity:ComponentActivity(){
  if(page=="home")item{OutlinedButton(onClick={onPage("wallet")},modifier=Modifier.fillMaxWidth()){Text("OPEN WALLET")}}
  if(page!="profile")item{OutlinedButton(onClick={onPage("profile")},modifier=Modifier.fillMaxWidth()){Text("MY PROFILE")}}
  }}
-private fun authError(e:Throwable):String{val s=e.message.orEmpty();return when{ s.contains("INVALID_LOGIN_CREDENTIALS")||s.contains("ERROR_INVALID_CREDENTIAL")->"Email ya password galat hai.";s.contains("EMAIL_ALREADY_IN_USE")->"Is email ka account pehle se hai. Login karo.";s.contains("WEAK_PASSWORD")->"Password kam se kam 6 characters ka hona chahiye.";s.contains("TOO_MANY_REQUESTS")->"Bahut attempts hue. Baad mein try karo.";s.contains("network",true)->"Internet check karo.";else->s.ifBlank{"Login/signup nahi ho saka. Dobara try karo."}}}
+private fun authError(e:Throwable):String{val code=(e as? FirebaseAuthException)?.errorCode.orEmpty().uppercase();val s=e.message.orEmpty();return when{code.contains("INVALID_CREDENTIAL")||code.contains("INVALID_LOGIN")||code.contains("WRONG_PASSWORD")->"Email ya password galat hai. Forgot password se reset karo.";code.contains("USER_NOT_FOUND")->"Is email ka account nahi mila. Pehle create account karo.";code.contains("EMAIL_ALREADY_IN_USE")->"Is email se account pehle se bana hai. Login karo.";code.contains("WEAK_PASSWORD")->"Password kam se kam 6 characters ka hona chahiye.";code.contains("INVALID_EMAIL")->"Email address sahi format mein likho.";code.contains("TOO_MANY_REQUESTS")->"Bahut attempts hue. Thodi der baad try karo.";code.contains("NETWORK")||s.contains("network",true)->"Internet connection check karo.";code.contains("OPERATION_NOT_ALLOWED")->"Firebase Authentication mein Email/Password sign-in enable karna hoga.";code.contains("USER_DISABLED")->"Ye account disabled hai. Support se contact karo.";s.contains("PERMISSION_DENIED")||s.contains("Missing or insufficient permissions")->"Firebase Firestore rules publish nahi hain ya account access allowed nahi hai.";else->s.ifBlank{"Login/signup nahi ho saka. Dobara try karo."}}}
