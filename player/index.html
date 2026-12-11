@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="CLASH ARENA — Your Battle. Your Glory.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="../shared/styles.css">
+<title>CLASH ARENA | Player</title></head>
+<body data-app="player">
+<div class="ambient"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">CA</span><span>CLASH <b>ARENA</b><small>YOUR BATTLE. YOUR GLORY.</small></span></a>
+<nav><a href="#tournaments" data-i18n="tournaments">Tournaments</a><a href="#leaderboard" data-i18n="leaderboard">Leaderboard</a><a href="#wallet" data-i18n="wallet">Wallet</a></nav>
+<div class="top-actions"><button id="langBtn" class="ghost">हिंदी</button><button id="loginOpen" class="btn btn-outline" data-i18n="login">Login</button><button id="logoutBtn" class="btn btn-red hidden">Logout</button></div></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> FREE FIRE TOURNAMENTS</div><h1>ENTER THE<br><em>BATTLE.</em></h1><p>Compete with the best. Build your squad. Claim your glory.</p><div class="hero-actions"><a class="btn btn-red" href="#tournaments" data-i18n="explore">Explore tournaments</a><button class="btn btn-outline" id="heroLogin" data-i18n="join">Join the arena</button></div><div class="hero-stats"><div><b>01</b><small>GAME</small></div><div><b>ALL</b><small>GAME MODES</small></div><div><b>24/7</b><small>COMPETITION</small></div></div></div>
+<div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="crest"><span>CA</span></div><div class="art-caption">CLASH<br><b>ARENA</b></div><div class="art-line"></div></div>
+</section>
+<section class="section" id="tournaments"><div class="section-head"><div><div class="eyebrow">FIND YOUR MATCH</div><h2>LIVE <em>TOURNAMENTS</em></h2></div><span class="muted">FREE FIRE · INDIA</span></div>
+<div class="filter-row"><button class="chip active" data-mode="All">All modes</button><button class="chip" data-mode="BR Solo">BR Solo</button><button class="chip" data-mode="BR Duo">BR Duo</button><button class="chip" data-mode="BR Squad">BR Squad</button><button class="chip" data-mode="Clash Squad">Clash Squad</button><button class="chip" data-mode="Custom Room">Custom Room</button></div>
+<div class="cards" id="tournamentList"><article class="tournament-card"><div class="card-top"><span class="tag">OPEN</span><span class="muted">BR SQUAD</span></div><div class="game-emblem">FF</div><h3>ARENA SHOWDOWN</h3><p class="muted">Sample tournament · Replace from admin panel</p><div class="card-meta"><span>Prize pool <b>—</b></span><span>Entry <b>—</b></span></div><button class="btn btn-red full" id="sampleJoin">Login to join</button></article>
+<div class="empty-card"><span class="empty-icon">＋</span><h3>Your next victory starts here.</h3><p>Tournaments published by the admin will appear here.</p></div></div></section>
+<section class="feature-strip"><div><span>01 / COMPETE</span><h3>Play your mode.</h3><p>Solo, Duo, Squad and Clash Squad formats.</p></div><div><span>02 / CLIMB</span><h3>Own the leaderboard.</h3><p>Track results and your tournament journey.</p></div><div><span>03 / WIN</span><h3>Earn your glory.</h3><p>Transparent match results and prize updates.</p></div></section>
+<section class="section" id="leaderboard"><div class="section-head"><div><div class="eyebrow">THE TOP FRAGGERS</div><h2>HALL OF <em>FAME</em></h2></div></div><div class="panel"><div class="table-row table-head"><span>RANK</span><span>PLAYER</span><span>POINTS</span></div><div class="table-row"><span>—</span><span>Leaderboard will appear here</span><span>—</span></div></div></section>
+<section class="section" id="wallet"><div class="section-head"><div><div class="eyebrow">PLAYER ZONE</div><h2>YOUR <em>WALLET</em></h2></div></div><div class="wallet-panel"><div><small>AVAILABLE BALANCE</small><h2>₹ <span id="balance">0.00</span></h2><p class="muted">Wallet activity will be shown after sign-in.</p></div><button class="btn btn-outline" id="walletLogin">Open wallet</button></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">CA</span><span>CLASH <b>ARENA</b></span></a><span>© 2026 CLASH ARENA. Play fair. Fight hard.</span><span>FREE FIRE COMMUNITY PLATFORM</span></footer>
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div class="eyebrow">WELCOME TO THE ARENA</div><h2 id="authTitle">PLAYER <em>LOGIN</em></h2><div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="signup">Create account</button></div>
+<form id="authForm"><div id="signupFields" class="hidden"><label>Full name<input name="fullName" autocomplete="name"></label><label>Username<input name="username"></label><label>Mobile number<input name="mobile" inputmode="tel"></label><label>Free Fire UID<input name="ffUid"></label><label>In-game name<input name="ign"></label></div><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label><button class="btn btn-red full" type="submit" id="authSubmit">Continue</button><p class="form-note" id="authMessage">Connect Firebase to enable account access.</p></form></div></div>
+<script type="module" src="./app.js"></script></body></html>
