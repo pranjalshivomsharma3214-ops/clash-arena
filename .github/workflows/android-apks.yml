@@ -34,6 +34,25 @@ jobs:
         working-directory: android
         run: gradle --no-daemon assemblePlayerDebug assembleAdminDebug
 
+      - name: Upload Admin APK to private Firebase Storage (requires repository secret)
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_JSON is not configured; private Admin APK upload skipped."
+            exit 0
+          fi
+          npm install --no-save firebase-admin
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/clash-arena-service-account.json
+          node - <<'NODE'
+          const admin = require("firebase-admin");
+          const fs = require("fs");
+          const key = JSON.parse(fs.readFileSync("/tmp/clash-arena-service-account.json", "utf8"));
+          admin.initializeApp({ credential: admin.credential.cert(key), storageBucket: "clash-arena-a2a7f.firebasestorage.app" });
+          admin.storage().bucket().file("admin-private/clash-arena-admin.apk").save(fs.readFileSync("android/app/build/outputs/apk/admin/debug/app-admin-debug.apk"), { resumable: false, metadata: { contentType: "application/vnd.android.package-archive", cacheControl: "private, no-store" } }).then(() => { console.log("Private Admin APK uploaded."); process.exit(0); }).catch(e => { console.error(e); process.exit(1); });
+          NODE
+          rm -f /tmp/clash-arena-service-account.json
+
       - name: Remove any previously published Admin APKs
         env:
           GH_TOKEN: ${{ github.token }}
