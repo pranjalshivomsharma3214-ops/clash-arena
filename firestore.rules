@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() {
+      return signedIn() && request.auth.token.email == 'pranjalshivomsharma3214@gmail.com';
+    }
+
+    match /players/{playerId} {
+      allow create: if signedIn() && request.auth.uid == playerId;
+      allow read: if signedIn() && (request.auth.uid == playerId || isOwner());
+      allow update: if signedIn() && request.auth.uid == playerId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.walletBalance == resource.data.walletBalance
+        && request.resource.data.status == resource.data.status;
+      allow delete: if isOwner();
+    }
+
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+      allow create, update, delete: if isOwner();
+    }
+
+    match /registrations/{registrationId} {
+      allow create: if signedIn() && request.resource.data.playerUid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.playerUid == request.auth.uid || isOwner());
+      allow update, delete: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
