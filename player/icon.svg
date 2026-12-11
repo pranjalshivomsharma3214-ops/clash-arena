@@ -1,17 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">CLASH ARENA</title><desc id="desc">A sharp esports shield with a cyan and crimson CA monogram.</desc>
+<title id="title">CLASH ARENA 3D esports emblem</title><desc id="desc">A golden crown above a dimensional game controller and metallic tournament wordmark, surrounded by violet energy.</desc>
 <defs>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42e4ff"/><stop offset=".52" stop-color="#168bd0"/><stop offset="1" stop-color="#ff405b"/></linearGradient>
- <linearGradient id="plate" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#183c5a"/><stop offset="1" stop-color="#050d18"/></linearGradient>
- <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8edfff"/></linearGradient>
- <filter id="shine" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff3a6"/><stop offset=".24" stop-color="#ffdc55"/><stop offset=".52" stop-color="#d47a08"/><stop offset=".78" stop-color="#fff0a0"/><stop offset="1" stop-color="#9b4b00"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#c7d1df"/><stop offset=".62" stop-color="#68768c"/><stop offset="1" stop-color="#f4f7ff"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0a6ff"/><stop offset=".45" stop-color="#a020ff"/><stop offset="1" stop-color="#4310a6"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#29304b"/><stop offset="1" stop-color="#080b19"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".7"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path d="M256 16 459 91 443 300 365 425 256 496 147 425 69 300 53 91Z" fill="#030914" stroke="url(#rim)" stroke-width="15" stroke-linejoin="round"/>
-<path d="M256 43 429 107 414 288 344 400 256 458 168 400 98 288 83 107Z" fill="url(#plate)" stroke="#9ac5df" stroke-opacity=".35" stroke-width="4"/>
-<path d="m117 139 139-54 139 54-19 39-120-46-120 46z" fill="#25caff" opacity=".9"/>
-<path d="M145 207c0-39 30-70 69-70h69v47h-66c-14 0-25 11-25 25v7c0 14 11 25 25 25h66v47h-69c-39 0-69-31-69-70z" fill="#28d9ff" filter="url(#shine)"/>
-<path d="M367 207c0-39-30-70-69-70h-20v47h17c14 0 25 11 25 25v7c0 14-11 25-25 25h-17v47h20c39 0 69-31 69-70z" fill="#ff405b"/>
-<path d="m253 168 52 0-31 78h43L205 379l34-91h-43z" fill="url(#ice)" stroke="#061321" stroke-width="8" stroke-linejoin="round"/>
-<path d="m130 350 126 53 126-53-37 67-89 48-89-48z" fill="#091726" stroke="url(#rim)" stroke-width="7" stroke-linejoin="round"/>
-<path d="M178 386 256 419l78-33-78 61z" fill="#dff7ff" opacity=".9"/>
+<path d="M40 318Q8 244 70 190M472 318q32-74-30-128" fill="none" stroke="url(#violet)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M91 156 128 65l69 59 59-94 59 94 69-59 37 91-65 28H156Z" fill="url(#gold)" stroke="#6f3500" stroke-width="10" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="m125 148 131 28 131-28-18 38H143Z" fill="#8b4600" stroke="#ffd96b" stroke-width="5"/>
+<path d="M105 205q0-43 48-43h206q48 0 48 43l-22 104q-8 35-43 35h-35l-51-36-51 36h-35q-35 0-43-35Z" fill="url(#dark)" stroke="url(#violet)" stroke-width="12" filter="url(#shadow)"/>
+<path d="M151 218h70v20h-25v25h-20v-25h-25z" fill="url(#silver)" stroke="#20253b" stroke-width="5"/>
+<g fill="url(#gold)" stroke="#5a2a00" stroke-width="5"><circle cx="321" cy="218" r="15"/><circle cx="348" cy="244" r="15"/><circle cx="294" cy="244" r="15"/></g>
+<path d="M256 197 275 225l-19 28-19-28Z" fill="url(#violet)" stroke="#f4c6ff" stroke-width="4" filter="url(#glow)"/>
+<path d="M59 355 256 323l197 32-25 72-172 43-172-43Z" fill="#080c1c" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round" filter="url(#shadow)"/>
+<text x="256" y="395" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="54" font-weight="900" letter-spacing="-2" fill="url(#silver)" stroke="#263047" stroke-width="2" paint-order="stroke">CLASH</text>
+<text x="256" y="446" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="48" font-weight="900" letter-spacing="1" fill="url(#gold)" stroke="#5b2a00" stroke-width="2" paint-order="stroke">ARENA</text>
+<path d="M99 469h314" stroke="url(#violet)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
 </svg>
