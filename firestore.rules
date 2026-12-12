@@ -34,10 +34,10 @@ service cloud.firestore {
   }
   match /walletTransactions/{id}{allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);allow create,update,delete: if owner();}
   match /matchRooms/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && exists(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id)) && get(/databases/$(database)/documents/registrations/$(request.auth.uid+'_'+id)).data.status == 'confirmed' && resource.data.releaseAt <= request.time);}
-  match /results/{id}{allow read: if true;allow create,update,delete: if owner();}
+  match /winnerProofs/{id}{allow create: if signedIn() && id == request.resource.data.tournamentId+"_"+request.auth.uid && request.resource.data.uid == request.auth.uid && request.resource.data.status == "pending" && request.resource.data.keys().hasAll(["tournamentId","tournamentName","esportsCategory","uid","ffUid","ign","playerName","screenshotDataUrl","status","submittedAt","expiresAt"]) && request.resource.data.screenshotDataUrl is string && request.resource.data.screenshotDataUrl.size() < 700000 && request.resource.data.ffUid is string && request.resource.data.ign is string && exists(/databases/$(database)/documents/registrations/$(request.auth.uid+"_"+request.resource.data.tournamentId));allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);allow update,delete: if owner();}\n  match /tournamentHistory/{id}{allow read,create,update,delete: if owner();}\n  match /announcements/{id}{allow read: if true;allow create,update,delete: if owner();}\n  match /messages/{id}{allow read: if owner();allow create,update,delete: if owner();}\n  match /results/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /leaderboard/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /notifications/{id}{allow create,update,delete: if owner();allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);}
-  match /mail/{id}{allow create: if owner();allow read,update,delete: if false;}
+  match /mail/{id}{allow create: if owner();allow read,update: if false;allow delete: if owner();}
   match /settings/{id}{allow read: if true;allow create,update,delete: if owner();}
   match /paymentReferences/{id}{allow read,create,update,delete: if owner();}
   match /auditLogs/{id}{allow read,create: if owner();allow update,delete: if false;}
