@@ -463,3 +463,17 @@ body[data-intro-animation="none"] .intro-logo,body[data-intro-animation="none"] 
 .tournament-edit-dialog .admin-form .wide{grid-column:1/-1}
 .tournament-edit-dialog .edit-form-actions{display:flex;justify-content:flex-end;gap:10px}
 @media(max-width:560px){.tournament-edit-dialog{padding:16px}.tournament-edit-dialog .admin-form{grid-template-columns:1fr}.tournament-edit-dialog .admin-form .wide{grid-column:auto}.tournament-edit-dialog .edit-form-actions{flex-direction:column-reverse}.tournament-edit-dialog .edit-form-actions button{width:100%}}
+
+/* Winner proof submission and admin review */
+.winner-proof-form{display:grid;gap:10px;margin-top:16px;padding:15px;border:1px solid #dcd5f3;border-radius:14px;background:#f8f6ff}
+.winner-proof-form>b{color:#5b21b6;font-size:13px;letter-spacing:.5px}
+.winner-proof-form label{display:grid;gap:5px;font-size:12px;font-weight:800;color:#34394a}
+.winner-proof-form input{width:100%;min-height:42px;border:1px solid #d7d9e2;border-radius:9px;padding:9px;background:#fff}
+.winner-proof-form small,.winner-proof-status small{color:#777;font-size:11px}
+.winner-proof-status{display:grid;gap:5px;padding:12px;border-radius:12px;background:#f4f0ff;color:#5722a6;margin-top:12px}
+.proof-category-heading{display:flex;justify-content:space-between;gap:10px;padding:12px 0;color:#5422a6}
+.winner-proof-card{display:grid;gap:10px;padding:15px;margin:12px 0;border:1px solid #e1e3eb;border-radius:14px;background:#fff}
+.winner-proof-card p,.winner-proof-card small{margin:0;color:#687080;font-size:12px;overflow-wrap:anywhere}
+.winner-proof-image{width:100%;max-height:520px;object-fit:contain;background:#111827;border-radius:10px}
+.proof-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){.proof-actions button{flex:1}}
