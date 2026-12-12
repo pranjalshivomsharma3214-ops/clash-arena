@@ -339,3 +339,9 @@ body[data-intro-animation="none"] .intro-logo,body[data-intro-animation="none"] 
 .clash-game-tile.has-game-banner{display:block;position:relative;aspect-ratio:16/9;height:auto;min-height:0;padding:0;background-repeat:no-repeat;background-size:cover;background-position:center;}
 .clash-game-tile.has-game-banner .game-art,
 .clash-game-tile.has-game-banner>b{display:none!important;}
+
+
+/* Player game tiles: uploaded artwork is the complete clickable surface. */
+.clash-game-tile.has-game-banner{display:block!important;position:relative;aspect-ratio:16/9;height:auto;min-height:0;padding:0!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:center!important;}
+.clash-game-tile.has-game-banner>*{display:none!important;}
+.clash-game-tile.has-game-banner .game-art,.clash-game-tile.has-game-banner>b{display:none!important;}
