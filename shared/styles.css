@@ -310,4 +310,26 @@ body[data-intro-animation="none"] .intro-logo,body[data-intro-animation="none"] 
 .ca-logo-img{width:100%;height:100%;object-fit:contain;display:block}.brand-mark{overflow:hidden;transform:none;border:0;background:transparent;box-shadow:none}.avatar{overflow:hidden;border-radius:50%}.avatar img,.top-avatar img,.clash-profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.clash-profile-avatar{overflow:hidden;display:grid;place-items:center}.clash-profile-avatar img:not(.is-player-photo){object-fit:contain;padding:5px}.profile-photo-change{display:block;margin:-5px auto 18px;border:1px solid #7d52e8;background:#17142b;color:#e8dcff;border-radius:999px;padding:9px 15px;font-size:9px;font-weight:800;letter-spacing:1px}.profile-photo-change:active{transform:scale(.98)}.top-avatar{overflow:hidden;display:grid;place-items:center}
 
 
-.telegram-float{position:fixed;right:18px;bottom:84px;z-index:1000;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #55b9e8;border-radius:999px;background:linear-gradient(135deg,#168ac4,#0875a8);color:#fff;text-decoration:none;box-shadow:0 8px 28px #0875a855;font-size:12px;font-weight:900;letter-spacing:.4px}.telegram-float span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff24;font-size:14px}.telegram-float:active{transform:scale(.97)}@media(max-width:600px){.telegram-float{right:12px;bottom:82px;padding:10px 13px;font-size:11px}}
+
+
+
+/* Player contact actions: one clean Telegram home banner and circular WhatsApp shortcut */
+.whatsapp-float{
+ position:fixed;right:20px;bottom:20px;z-index:1000;
+ display:grid;place-items:center;width:58px;height:58px;padding:0;
+ border:2px solid #fff;border-radius:50%;background:#20c66b;color:#fff;
+ box-shadow:0 8px 26px #0004;text-decoration:none;
+ transition:transform .18s ease,filter .18s ease;
+}
+.whatsapp-float svg{display:block;width:31px;height:31px;fill:currentColor}
+.whatsapp-float:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.whatsapp-float:active{transform:scale(.94)}
+.whatsapp-float:focus-visible{outline:3px solid #20c66b;outline-offset:4px}
+.telegram-float{display:none!important}
+.support-banner-orb.telegram-banner-icon{display:grid;place-items:center;background:#168ac4;color:#fff}
+.support-banner-orb.telegram-banner-icon svg{width:30px;height:30px;fill:currentColor}
+@media(max-width:760px){
+ .whatsapp-float{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:54px;height:54px}
+ .whatsapp-float svg{width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
