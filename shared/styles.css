@@ -333,3 +333,9 @@ body[data-intro-animation="none"] .intro-logo,body[data-intro-animation="none"] 
  .whatsapp-float svg{width:29px;height:29px}
 }
 @media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+
+
+/* Uploaded game banners replace the complete default tile artwork and labels. */
+.clash-game-tile.has-game-banner{display:block;position:relative;aspect-ratio:16/9;height:auto;min-height:0;padding:0;background-repeat:no-repeat;background-size:cover;background-position:center;}
+.clash-game-tile.has-game-banner .game-art,
+.clash-game-tile.has-game-banner>b{display:none!important;}
