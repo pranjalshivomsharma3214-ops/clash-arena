@@ -1,6 +1,6 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,signOut,updateProfile,setPersistence,browserLocalPersistence,GoogleAuthProvider,signInWithPopup,signInWithRedirect,sendPasswordResetEmail,getRedirectResult}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,getDocs,query,orderBy,where,serverTimestamp,addDoc,runTransaction,limit,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,getDocs,query,orderBy,where,serverTimestamp,addDoc,runTransaction,limit,onSnapshot,Timestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import{firebaseConfig}from"../shared/firebase-config.js";
 
