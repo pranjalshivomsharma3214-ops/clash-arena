@@ -39,15 +39,15 @@ async function saveRoom(e){e.preventDefault();const id=e.currentTarget.dataset.r
 async function publishResult(e){
  e.preventDefault();const f=new FormData(e.target),tid=String(f.get("tournamentId")),uid=String(f.get("uid")),id=tid+"_"+uid,points=Number(f.get("points")),kills=Number(f.get("kills")),prize=Number(f.get("prize")),placement=Number(f.get("placement"));
  try{await runTransaction(db,async tx=>{
-  const rr=doc(db,"registrations",uid+"_"+tid),resultRef=doc(db,"results",id),lb=doc(db,"leaderboard",uid),pr=doc(db,"players",uid);
-  const rs=await tx.get(rr),existing=await tx.get(resultRef),oldLb=await tx.get(lb),ps=await tx.get(pr);
+  const rr=doc(db,"registrations",uid+"_"+tid),resultRef=doc(db,"results",id),lb=doc(db,"leaderboard",uid),pr=doc(db,"players",uid),tr=doc(db,"tournaments",tid);
+  const rs=await tx.get(rr),existing=await tx.get(resultRef),oldLb=await tx.get(lb),ps=await tx.get(pr),ts=await tx.get(tr);
   if(!rs.exists())throw Error("No registration found for this player and tournament.");
   if(existing.exists())throw Error("Result already published; duplicate payout blocked.");
   if(prize>0&&!ps.exists())throw Error("Player account not found.");
   const old=oldLb.exists()?oldLb.data():{};
   tx.set(resultRef,{tournamentId:tid,uid,playerName:String(f.get("playerName")),placement,kills,points,prize,verified:true,publishedAt:serverTimestamp()});
   tx.set(lb,{uid,playerName:String(f.get("playerName")),points:Number(old.points||0)+points,wins:Number(old.wins||0)+(placement===1?1:0),kills:Number(old.kills||0)+kills,updatedAt:serverTimestamp()},{merge:true});
-  tx.update(rr,{resultPublished:true,placement,kills,points,prize,winner:placement===1});
+  tx.update(rr,{resultPublished:true,placement,kills,points,prize,winner:placement===1});if(ts.exists())tx.update(tr,{resultPublished:true});
   if(prize>0){const p=ps.data(),parts=walletParts(p),win=parts.winning+prize,dep=parts.deposited,bonus=parts.bonus;tx.update(pr,{winningBalance:win,walletBalance:dep+win+bonus});tx.set(doc(collection(db,"walletTransactions")),{uid,type:"prize",amount:prize,direction:"credit",note:"Tournament prize payout",createdAt:serverTimestamp()});}
   tx.set(doc(collection(db,"notifications")),{uid,title:"Match result published",message:"Your verified result is available in My Matches.",createdAt:serverTimestamp()});
  });toast("Verified result published.");await logAdminAction("Published match result","Tournament "+tid+" · Player "+uid+" · Prize ₹"+money(prize));e.target.reset();}catch(x){toast(x.message);}
