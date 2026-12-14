@@ -1,4 +1,10 @@
 (() => {
+  // Social Bar ad unit (loads once on the Player Portal).
+  const socialBar = document.createElement("script");
+  socialBar.src = "https://bauval.org/14/18de47551734b045762c03946eff962c";
+  socialBar.setAttribute("data-cfasync", "false");
+  document.head.appendChild(socialBar);
+
   const nativeSlot = document.getElementById("caNativeAd");
   const bannerSlot = document.getElementById("caBannerAd");
   const rectangleSlot = document.getElementById("caRectangleAd");
